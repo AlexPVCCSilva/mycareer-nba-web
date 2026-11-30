@@ -328,8 +328,6 @@
             [style.--award-team-rgb]="isMeuTime(time) ? getCorCampeaoRgb(time) : null">
             <div class="v3-hat-top">
               <span class="v3-hat-tag">{{ sigla }}</span>
-              <img *ngIf="atleta && getLogoTime(time, temporada)" [src]="getLogoTime(time, temporada)" [alt]="time || ''"
-                class="v3-hat-team-logo" [title]="time || ''">
             </div>
             <ng-container *ngIf="atleta; else hatVazio">
               <div class="v3-hat-body">
@@ -337,6 +335,11 @@
                 <img *ngIf="isExec" [src]="getLogoTime(time, temporada) || 'assets/executivo.png'" alt=""
                   class="v3-hat-avatar is-contain" loading="lazy">
                 <span class="v3-hat-name" [title]="atleta">{{ atleta }}</span>
+              </div>
+              <div class="v3-hat-team-row" *ngIf="time">
+                <img *ngIf="getLogoTime(time, temporada)" [src]="getLogoTime(time, temporada)" [alt]="time"
+                  class="v3-hat-team-logo" loading="lazy">
+                <span class="v3-hat-team-name" [title]="time">{{ time }}</span>
               </div>
             </ng-container>
             <ng-template #hatVazio>
@@ -407,17 +410,32 @@
                   <div class="v3-league-finals-bar">
                     <span class="frq-season-year">{{ temp.temporada }}</span>
 
-                    <div class="v3-finals-pill">
+                    <!-- Destaque Principal do Campeão (Logo Grande + Nome do Time na Frente) -->
+                    <div class="v3-champ-hero-badge" *ngIf="temp.campeao_nba">
+                      <span class="v3-champ-silhouette is-card-hero is-active"
+                        *ngIf="getLogoTime(temp.campeao_nba, temp.temporada)"
+                        [style.--logo-url]="getLogoMaskCss(temp.campeao_nba, temp.temporada)">
+                        <span class="v3-silhouette-beam" aria-hidden="true"></span>
+                        <img [src]="getLogoTime(temp.campeao_nba, temp.temporada)" [alt]="temp.campeao_nba">
+                      </span>
+                      <div class="v3-champ-hero-text">
+                        <span class="v3-champ-kicker"><i class="fas fa-trophy" aria-hidden="true"></i> Campeão da NBA</span>
+                        <strong class="v3-champ-team-name">{{ temp.campeao_nba }}</strong>
+                      </div>
+                    </div>
+
+                    <!-- Confronto das Finais (Oeste vs Leste com Logos Maiores + Nome na Frente) -->
+                    <div class="v3-finals-pill" *ngIf="temp.campeao_oeste || temp.campeao_leste">
                       <!-- Oeste -->
                       <span class="v3-finalist" [class.is-champ]="temp.campeao_oeste && temp.campeao_oeste === temp.campeao_nba">
-                        <span class="v3-champ-silhouette is-mini"
+                        <span class="v3-champ-silhouette is-md"
                           *ngIf="getLogoTime(temp.campeao_oeste, temp.temporada)"
                           [class.is-active]="temp.campeao_oeste && temp.campeao_oeste === temp.campeao_nba"
                           [style.--logo-url]="getLogoMaskCss(temp.campeao_oeste, temp.temporada)">
                           <span class="v3-silhouette-beam" aria-hidden="true"></span>
-                          <img [src]="getLogoTime(temp.campeao_oeste, temp.temporada)" alt="">
+                          <img [src]="getLogoTime(temp.campeao_oeste, temp.temporada)" [alt]="temp.campeao_oeste || ''">
                         </span>
-                        <span>{{ temp.campeao_oeste || 'Oeste' }}</span>
+                        <span class="v3-finalist-name">{{ temp.campeao_oeste || 'Oeste' }}</span>
                         <i class="fas fa-trophy" *ngIf="temp.campeao_oeste && temp.campeao_oeste === temp.campeao_nba"
                           aria-hidden="true"></i>
                       </span>
@@ -426,14 +444,14 @@
 
                       <!-- Leste -->
                       <span class="v3-finalist" [class.is-champ]="temp.campeao_leste && temp.campeao_leste === temp.campeao_nba">
-                        <span class="v3-champ-silhouette is-mini"
+                        <span class="v3-champ-silhouette is-md"
                           *ngIf="getLogoTime(temp.campeao_leste, temp.temporada)"
                           [class.is-active]="temp.campeao_leste && temp.campeao_leste === temp.campeao_nba"
                           [style.--logo-url]="getLogoMaskCss(temp.campeao_leste, temp.temporada)">
                           <span class="v3-silhouette-beam" aria-hidden="true"></span>
-                          <img [src]="getLogoTime(temp.campeao_leste, temp.temporada)" alt="">
+                          <img [src]="getLogoTime(temp.campeao_leste, temp.temporada)" [alt]="temp.campeao_leste || ''">
                         </span>
-                        <span>{{ temp.campeao_leste || 'Leste' }}</span>
+                        <span class="v3-finalist-name">{{ temp.campeao_leste || 'Leste' }}</span>
                         <i class="fas fa-trophy" *ngIf="temp.campeao_leste && temp.campeao_leste === temp.campeao_nba"
                           aria-hidden="true"></i>
                       </span>
@@ -494,30 +512,38 @@
                       <td class="col-sticky cell-year"><span class="year-label">{{ temp.temporada }}</span></td>
                       <td>
                         <span class="v3-tbl-team-chip is-champ" *ngIf="temp.campeao_nba; else dashTpl">
-                          <span class="v3-champ-silhouette is-mini is-active"
+                          <span class="v3-champ-silhouette is-md is-active"
                             *ngIf="getLogoTime(temp.campeao_nba, temp.temporada)"
                             [style.--logo-url]="getLogoMaskCss(temp.campeao_nba, temp.temporada)">
                             <span class="v3-silhouette-beam" aria-hidden="true"></span>
-                            <img [src]="getLogoTime(temp.campeao_nba, temp.temporada)" alt="">
+                            <img [src]="getLogoTime(temp.campeao_nba, temp.temporada)" [alt]="temp.campeao_nba">
                           </span>
                           <strong>{{ temp.campeao_nba }}</strong>
                           <i class="fas fa-trophy" aria-hidden="true"></i>
                         </span>
                       </td>
                       <td>
-                        <span class="v3-tbl-finals-line">
-                          {{ temp.campeao_oeste || '?' }}
-                          <strong>{{ temp.resultado_finais || 'vs' }}</strong>
-                          {{ temp.campeao_leste || '?' }}
-                        </span>
+                        <div class="v3-tbl-finals-line" *ngIf="temp.campeao_oeste || temp.campeao_leste; else dashTpl">
+                          <span class="v3-tbl-finalist">
+                            <img *ngIf="getLogoTime(temp.campeao_oeste, temp.temporada)"
+                              [src]="getLogoTime(temp.campeao_oeste, temp.temporada)" [alt]="temp.campeao_oeste || ''">
+                            <span>{{ temp.campeao_oeste || '?' }}</span>
+                          </span>
+                          <strong class="v3-tbl-score">{{ temp.resultado_finais || 'vs' }}</strong>
+                          <span class="v3-tbl-finalist">
+                            <img *ngIf="getLogoTime(temp.campeao_leste, temp.temporada)"
+                              [src]="getLogoTime(temp.campeao_leste, temp.temporada)" [alt]="temp.campeao_leste || ''">
+                            <span>{{ temp.campeao_leste || '?' }}</span>
+                          </span>
+                        </div>
                       </td>
-                      <td>{{ temp.mvp || '—' }}</td>
-                      <td>{{ temp.finals_mvp || '—' }}</td>
-                      <td>{{ temp.dpoy || '—' }}</td>
-                      <td>{{ temp.rookie_of_the_year || '—' }}</td>
-                      <td>{{ temp.sixth_man || '—' }}</td>
-                      <td>{{ temp.mip || '—' }}</td>
-                      <td>{{ temp.executivo_do_ano || '—' }}</td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.mvp, time: temp.mvp_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.finals_mvp, time: temp.finals_mvp_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.dpoy, time: temp.dpoy_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.rookie_of_the_year, time: temp.rookie_of_the_year_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.sixth_man, time: temp.sixth_man_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.mip, time: temp.mip_time, temporada: temp.temporada }"></ng-container></td>
+                      <td><ng-container *ngTemplateOutlet="v3TblAwardCell; context: { atleta: temp.executivo_do_ano, time: temp.executivo_do_ano_time, temporada: temp.temporada }"></ng-container></td>
                       <td class="col-actions">
                         <div class="row-actions-group">
                           <button type="button" class="row-action-btn" (click)="editarTemporadaGeral(temp)">
@@ -533,6 +559,15 @@
                   </tbody>
                 </table>
                 <ng-template #dashTpl><span class="empty-dash">—</span></ng-template>
+                <ng-template #v3TblAwardCell let-atleta="atleta" let-time="time" let-temporada="temporada">
+                  <div class="v3-tbl-award-cell" *ngIf="atleta; else dashTpl">
+                    <strong class="v3-tbl-award-player">{{ atleta }}</strong>
+                    <span class="v3-tbl-award-team" *ngIf="time">
+                      <img *ngIf="getLogoTime(time, temporada)" [src]="getLogoTime(time, temporada)" [alt]="time">
+                      <span>{{ time }}</span>
+                    </span>
+                  </div>
+                </ng-template>
               </div>
             </div>
           </ng-container>

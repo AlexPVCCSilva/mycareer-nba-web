@@ -102,12 +102,13 @@ interface ITemporadaGeralForm {
 const NBA_PLAYERS: { [key: string]: string } = {
   "zaccharie risacher": "1642277", "alex sarr": "1642278", "reed sheppard": "1642279",
   "stephon castle": "1642280", "ron holland": "1642281", "matas buzelis": "1642282",
-  "donovan clingan": "1642283", "rob dillingham": "1642284", "zach edey": "1642285",
-  "cody williams": "1642286", "dalton knecht": "1642287", "devin carter": "1642288",
-  "bub carrington": "1642289", "kel'el ware": "1642290", "nikola topic": "1642291",
-  "jared mccain": "1642292", "kyshawn george": "1642293", "tristan da silva": "1642294",
-  "ja'kobe walter": "1642295", "tyler smith": "1642296", "daron holmes ii": "1642297",
+  "donovan clingan": "1642270", "rob dillingham": "1642284", "zach edey": "1642285",
+  "cody williams": "1642262", "dalton knecht": "1642261", "devin carter": "1642269",
+  "bub carrington": "1642267", "kel'el ware": "1642276", "nikola topic": "1642260",
+  "jared mccain": "1642272", "kyshawn george": "1642273", "tristan da silva": "1642268",
+  "ja'kobe walter": "1642266", "tyler smith": "1642275", "daron holmes ii": "1641747",
   "rj davis": "1642500", "cooper flagg": "1642843",
+  "malcolm brogdon": "1627763", "eric gordon": "201569",
   "gui santos": "1630611", "leandro barbosa": "2571", "nene": "2403", "anderson varejao": "2760",
   "tiago splitter": "201168", "raul neto": "203526", "cristiano felicio": "1626245",
   "bruno caboclo": "203998", "didi louzada": "1629683", "marcelinho huertas": "1626273",
@@ -148,7 +149,7 @@ const NBA_PLAYERS: { [key: string]: string } = {
   "russell westbrook": "201566", "carmelo anthony": "2546", "chris paul": "101108",
   "derrick rose": "201565", "blake griffin": "201933", "john wall": "202322",
   "lamarcus aldridge": "200746", "marc gasol": "201188", "dwyane wade": "2548",
-  "dwight howard": "2746", "chris bosh": "2547", "tony parker": "2225",
+  "dwight howard": "2730", "chris bosh": "2547", "tony parker": "2225",
   "manu ginobili": "1938", "pau gasol": "2200", "dirk nowitzki": "1717",
   "rajon rondo": "200765", "kevin love": "201567", "andre iguodala": "2738",
   "demarcus cousins": "202326", "joakim noah": "201149", "kyle lowry": "200768",
@@ -159,48 +160,93 @@ const NBA_PLAYERS: { [key: string]: string } = {
   "kobe bryant": "977", "shaquille o'neal": "406", "tim duncan": "1495",
   "allen iverson": "947", "kevin garnett": "708", "paul pierce": "1718",
   "ray allen": "951", "vince carter": "1713", "tracy mcgrady": "1503",
-  "steve nash": "961", "jason kidd": "467", "yao ming": "2397", "amar'e stoudemire": "2405",
-  "chris webber": "185", "grant hill": "258", "penny hardaway": "305", "gilbert arenas": "2240",
-  "chauncey billups": "1497", "ben wallace": "739", "rasheed wallace": "198",
-  "stephon marbury": "950", "steve francis": "948", "jason terry": "478",
-  "jamal crawford": "1890", "jr smith": "2747", "kyle korver": "202684",
+  "steve nash": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/SteveNash2014.jpg/330px-SteveNash2014.jpg",
+  "jason kidd": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Jason_Kidd_Nets_coach_cropped.jpg/330px-Jason_Kidd_Nets_coach_cropped.jpg",
+  "yao ming": "2397", "amar'e stoudemire": "2405", "amare stoudemire": "2405",
+  "chris webber": "185", "grant hill": "255", "penny hardaway": "358", "gilbert arenas": "2240",
+  "chauncey billups": "1497", "ben wallace": "1112", "rasheed wallace": "739",
+  "stephon marbury": "950", "steve francis": "1883", "jason terry": "1891",
+  "jamal crawford": "2037", "jr smith": "2747", "kyle korver": "2594",
   "jj redick": "2594", "richard jefferson": "2210", "michael jordan": "893",
-  "magic johnson": "77142", "larry bird": "76168", "hakeem olajuwon": "165",
-  "david robinson": "50", "charles barkley": "787", "john stockton": "304",
-  "karl malone": "252", "scottie pippen": "937", "patrick ewing": "121",
+  "magic johnson": "77142", "larry bird": "1449", "hakeem olajuwon": "165",
+  "david robinson": "764", "charles barkley": "787", "john stockton": "304",
+  "karl malone": "252", "scottie pippen": "937",
+  "patrick ewing": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Patrick_Ewing_2021_%28cropped%29.jpg/330px-Patrick_Ewing_2021_%28cropped%29.jpg",
   "clyde drexler": "17", "dominique wilkins": "1122", "reggie miller": "397",
-  "alonzo mourning": "278", "dikembe mutombo": "87", "dennis rodman": "14",
-  "gary payton": "56", "shawn kemp": "431", "isiah thomas": "77372",
-  "kareem abdul-jabbar": "76003", "julius erving": "76622", "moses malone": "77319",
-  "tim hardaway": "422", "mitch richmond": "297", "david thompson": "78648",
-  "george gervin": "76837", "bill russell": "78049", "wilt chamberlain": "76311",
-  "joe dumars": "73", "chris mullin": "193", "vlade divac": "124", "elton brand": "1882",
-  "antoine rigaudeau": "2658", "carlos boozer": "2430", "boris diaw": "2564",
-  "drazen petrovic": "382", "vinnie johnson": "77143", "kevin mchale": "77536",
-  "sidney moncrief": "77626", "terry cummings": "184", "arvydas sabonis": "717",
-  "toni kukoc": "314", "peja stojakovic": "1712", "andrei kirilenko": "1905",
-  "luis scola": "2449", "sarunas marciulionis": "260", "detlef schrempf": "30",
-  "ricky rubio": "201937", "andres nocioni": "1733", "mehmet okur": "2246",
+  "alonzo mourning": "297", "dikembe mutombo": "87", "dennis rodman": "23",
+  "gary payton": "56", "shawn kemp": "431", "isiah thomas": "78318",
+  "kareem abdul-jabbar": "76003", "julius erving": "76681", "moses malone": "77449",
+  "tim hardaway": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/20150902_Quest_Multisport_clinic_Tim_Hardaway_%281%29.JPG/330px-20150902_Quest_Multisport_clinic_Tim_Hardaway_%281%29.JPG",
+  "mitch richmond": "782",
+  "david thompson": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/David_Thompson_NC_State.jpg/330px-David_Thompson_NC_State.jpg",
+  "george gervin": "76804", "bill russell": "78049", "wilt chamberlain": "76375",
+  "joe dumars": "252", "chris mullin": "904", "vlade divac": "124", "elton brand": "1882",
+  "carlos boozer": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Carlos_Boozer.jpg/330px-Carlos_Boozer.jpg",
+  "boris diaw": "2564", "drazen petrovic": "77847", "kevin mchale": "1450",
+  "sidney moncrief": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Sidney_Moncrief_2015.jpg/330px-Sidney_Moncrief_2015.jpg",
+  "ralph sampson": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Ralph_Sampson_at_Family_farm_in_McGaheysville%2C_Virginia_on_May_23%2C_2024_%28cropped%29.jpg",
+  "arvydas sabonis": "https://upload.wikimedia.org/wikipedia/commons/3/38/Arvydas_Sabonis.jpg",
+  "toni kukoc": "389", "peja stojakovic": "978",
+  "andrei kirilenko": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Andrei_Kirilenko_in_2024.jpg/330px-Andrei_Kirilenko_in_2024.jpg",
+  "luis scola": "2449",
+  "sarunas marciulionis": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Sarunas_Marciulionis_in_Armenia_2.jpg/330px-Sarunas_Marciulionis_in_Armenia_2.jpg",
+  "detlef schrempf": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Detlef_Schrempf_at_NBA_All-Star_Center_Court_2016_%2824742228990%29.jpg/330px-Detlef_Schrempf_at_NBA_All-Star_Center_Court_2016_%2824742228990%29.jpg",
+  "ricky rubio": "201937",
+  "andres nocioni": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Andres_Nocioni_2013.jpg/330px-Andres_Nocioni_2013.jpg",
+  "mehmet okur": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Mehmet_Okur_%28cropped%29.jpg/330px-Mehmet_Okur_%28cropped%29.jpg",
   "hedo turkoglu": "2045", "zydrunas ilgauskas": "980", "andre miller": "1889",
-  "tristan thompson": "202684", "shawn marion": "1890", "richard hamilton": "1888",
-  "jason williams": "1715", "kenyon martin": "2030", "lamar odom": "2084",
-  "corey maggette": "2034", "ron artest": "1897", "stephen jackson": "1536",
-  "tayshaun prince": "1886", "mike bibby": "1710", "ben gordon": "1894",
-  "luol deng": "2736", "udonis haslem": "2617", "jermaine o'neal": "979",
-  "michael redd": "2072", "shane battier": "2203", "gerald wallace": "2222",
-  "david west": "2561", "danny granger": "101147", "jason richardson": "2243",
-  "baron davis": "2883", "marcus camby": "1711", "steve franchise": "948",
-  "carlos arroyo": "1889", "dan majerle": "160", "larry johnson": "187",
-  "glen rice": "20", "horace grant": "270", "rik smits": "53", "mark jackson": "349",
-  "ron harper": "351", "john starks": "136", "steve kerr": "31", "muggsy bogues": "163",
-  "cliff robinson": "194", "dennis scott": "182", "nick anderson": "107",
-  "bj armstrong": "167", "terry porter": "45", "sean elliott": "251", "lorenzen wright": "964",
-  "dale davis": "208", "antonio davis": "213", "jerry stackhouse": "2754",
-  "bill laimbeer": "77328", "rick mahorn": "77443", "dennis johnson": "77138",
-  "james worthy": "78621", "byron scott": "144", "michael cooper": "76442",
-  "robert parish": "77800", "bernard king": "77264", "alex english": "76673",
-  "kiki vandeweghe": "78401", "danny ainge": "76017", "bob mcadoo": "77508",
-  "jamaal wilkes": "78523", "bill walton": "78450", "maurice cheeks": "76383"
+  "tristan thompson": "202684",
+  "shawn marion": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Shawn_Marion_2013-03-27_%281%29.jpg/330px-Shawn_Marion_2013-03-27_%281%29.jpg",
+  "richard hamilton": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Richard_Hamilton_180422-D-SW162-1588_%2827762040388%29_%28cropped%29.jpg/330px-Richard_Hamilton_180422-D-SW162-1588_%2827762040388%29_%28cropped%29.jpg",
+  "jason williams": "1715", "kenyon martin": "2030",
+  "lamar odom": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Lamar_Odom_2012_Shankbone.JPG/330px-Lamar_Odom_2012_Shankbone.JPG",
+  "corey maggette": "2034", "ron artest": "1897",
+  "stephen jackson": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/StephenJacksonCrop.jpg/330px-StephenJacksonCrop.jpg",
+  "tayshaun prince": "2419", "mike bibby": "1710", "ben gordon": "2732",
+  "luol deng": "2736", "udonis haslem": "2617",
+  "jermaine o'neal": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Jermaine_O%27Neal_smiling.jpg/330px-Jermaine_O%27Neal_smiling.jpg",
+  "michael redd": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/ReddBucks.jpg/330px-ReddBucks.jpg",
+  "shane battier": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Shane_Battier_June_2023_%28cropped%29.jpg/330px-Shane_Battier_June_2023_%28cropped%29.jpg",
+  "gerald wallace": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/WallaceNets.jpg/330px-WallaceNets.jpg",
+  "david west": "2561", "danny granger": "101122",
+  "jason richardson": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jason_Richardson.jpg/330px-Jason_Richardson.jpg",
+  "baron davis": "1884", "marcus camby": "948", "steve franchise": "1883",
+  "carlos arroyo": "1889",
+  "dan majerle": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Dan_Majerle_GCU_%28cropped%29.JPG/330px-Dan_Majerle_GCU_%28cropped%29.JPG",
+  "larry johnson": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Larry_Johnson_%28cropped%29.jpg/330px-Larry_Johnson_%28cropped%29.jpg",
+  "glen rice": "https://upload.wikimedia.org/wikipedia/commons/1/14/Glen_Rice_2010_%28cropped%29.jpg",
+  "horace grant": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Horace_Grant_2014_2.jpg/330px-Horace_Grant_2014_2.jpg",
+  "rik smits": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/RikSmits_headshot.jpg/330px-RikSmits_headshot.jpg",
+  "mark jackson": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mark_Jackson_2013_%28cropped%29.jpg/330px-Mark_Jackson_2013_%28cropped%29.jpg",
+  "ron harper": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Ron_Harper_2016.jpg/330px-Ron_Harper_2016.jpg",
+  "john starks": "https://upload.wikimedia.org/wikipedia/commons/e/e3/John_Starks_in_2013.jpg",
+  "steve kerr": "70",
+  "muggsy bogues": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Muggsy_Bogues_%28250128-Z-KG453-1009%29_%28cropped%29.jpg/330px-Muggsy_Bogues_%28250128-Z-KG453-1009%29_%28cropped%29.jpg",
+  "cliff robinson": "https://upload.wikimedia.org/wikipedia/en/2/22/Cliff_Robinson_Survivor_Cagayan.jpg",
+  "terry porter": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Terry_Porter.jpg/330px-Terry_Porter.jpg",
+  "sean elliott": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sean_Elliott_USDHHS_2008_Calendar.jpg/330px-Sean_Elliott_USDHHS_2008_Calendar.jpg",
+  "lorenzen wright": "https://upload.wikimedia.org/wikipedia/commons/4/46/Lorenzen_Wright_%28crop%29.jpg",
+  "antonio davis": "https://upload.wikimedia.org/wikipedia/commons/b/bb/AD33Cincy2009_%28cropped%29.jpg",
+  "jerry stackhouse": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Coach_Jerry_Stackhouse_%28cropped%29.jpg/330px-Coach_Jerry_Stackhouse_%28cropped%29.jpg",
+  "bill laimbeer": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Bill_Laimbeer_2_%28cropped%29.jpg/330px-Bill_Laimbeer_2_%28cropped%29.jpg",
+  "rick mahorn": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Rick_Mahorn.jpg/330px-Rick_Mahorn.jpg",
+  "dennis johnson": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dennis_Johnson_Lipofsky.jpg/330px-Dennis_Johnson_Lipofsky.jpg",
+  "james worthy": "1460",
+  "byron scott": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Byron_Scott_%28cropped%29.jpg/330px-Byron_Scott_%28cropped%29.jpg",
+  "michael cooper": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Michael_Cooper_%287834581%29_%28cropped%29.jpg/330px-Michael_Cooper_%287834581%29_%28cropped%29.jpg",
+  "robert parish": "305", "bernard king": "77264",
+  "alex english": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Alex_English.jpg/330px-Alex_English.jpg",
+  "kiki vandeweghe": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kiki_Vandeweghe.jpg/330px-Kiki_Vandeweghe.jpg",
+  "danny ainge": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Danny%2C_calm_as_always.jpg/330px-Danny%2C_calm_as_always.jpg",
+  "bob mcadoo": "77498",
+  "jamaal wilkes": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Jamaal_wilkes_ucla_team.jpg/330px-Jamaal_wilkes_ucla_team.jpg",
+  "bill walton": "78450",
+  "maurice cheeks": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Maurice_Cheeks.jpg/330px-Maurice_Cheeks.jpg",
+  "oscar robertson": "600015", "jerry west": "78497", "elgin baylor": "76127",
+  "pete maravich": "77459", "walt frazier": "76750", "willis reed": "77929",
+  "john havlicek": "76970", "bob cousy": "76462", "nate archibald": "76054",
+  "elvin hayes": "76979", "wes unseld": "78392", "rick barry": "600013",
+  "hal greer": "76882", "charles oakley": "891", "anthony mason": "193"
 };
 
 const NBA_TEAMS_INFO: { [key: string]: { abrev: string; sec: string; prim?: string; logoUrl?: string } } = {
@@ -1779,20 +1825,54 @@ salvandoEdicaoFranquia = false;
     return this.cacheCorSec[nomeTime];
   }
 
+  private cacheFotosAuto: Record<string, string> = {};
+  private buscandoFotoAuto = new Set<string>();
+
   getFotoJogador(nome: string | null | undefined): string {
     if (!nome) return '';
     const nomeLimpo = this.limparNomeJogador(nome);
     const fotoCustom = this.getFotoCustomByNome(nome);
     if (fotoCustom?.foto_url) return fotoCustom.foto_url;
-    
-    const busca = SupabaseService.normalizarNomeJogador(nome);
-    const chaveEncontrada = Object.keys(NBA_PLAYERS).find(nomeEstrela => busca.includes(nomeEstrela));
-    const idNba = chaveEncontrada ? NBA_PLAYERS[chaveEncontrada] : null;
 
-    if (idNba) {
-      return `https://cdn.nba.com/headshots/nba/latest/1040x760/${idNba}.png`;
-    } else {
-      return `https://ui-avatars.com/api/?name=${encodeURIComponent(nomeLimpo)}&background=0f172a&color=FDB927&size=150&font-size=0.4&bold=true`;
+    const busca = SupabaseService.normalizarNomeJogador(nome);
+    const chavesOrdenadas = Object.keys(NBA_PLAYERS).sort((a, b) => b.length - a.length);
+    const chaveEncontrada = chavesOrdenadas.find(nomeEstrela => busca.includes(nomeEstrela));
+    const valorNba = chaveEncontrada ? NBA_PLAYERS[chaveEncontrada] : null;
+
+    if (valorNba) {
+      if (valorNba.startsWith('http')) {
+        return valorNba;
+      }
+      return `https://cdn.nba.com/headshots/nba/latest/1040x760/${valorNba}.png`;
+    }
+
+    if (this.cacheFotosAuto[busca]) {
+      return this.cacheFotosAuto[busca];
+    }
+
+    if (nomeLimpo.length >= 4 && !this.buscandoFotoAuto.has(busca)) {
+      this.buscandoFotoAuto.add(busca);
+      this.buscarFotoWikipediaAsync(nomeLimpo, busca);
+    }
+
+    return `https://ui-avatars.com/api/?name=${encodeURIComponent(nomeLimpo)}&background=0f172a&color=FDB927&size=150&font-size=0.4&bold=true`;
+  }
+
+  private async buscarFotoWikipediaAsync(nomeLimpo: string, chaveBusca: string): Promise<void> {
+    try {
+      const tituloWiki = encodeURIComponent(nomeLimpo.trim().replace(/\s+/g, '_'));
+      const resp = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${tituloWiki}`);
+      if (!resp.ok) return;
+      const dados = await resp.json();
+      const textoContexto = `${dados?.description || ''} ${dados?.extract || ''}`.toLowerCase();
+      const ehBasquete = textoContexto.includes('basketball') || textoContexto.includes('nba');
+      const thumbUrl = dados?.thumbnail?.source;
+      if (ehBasquete && thumbUrl) {
+        this.cacheFotosAuto[chaveBusca] = thumbUrl;
+        this.cdr.detectChanges();
+      }
+    } catch {
+      // Silencioso: mantém fallback ui-avatars caso offline ou não encontrado
     }
   }
 

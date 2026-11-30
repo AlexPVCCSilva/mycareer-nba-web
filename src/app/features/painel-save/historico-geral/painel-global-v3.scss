@@ -428,8 +428,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
 
   img {
@@ -446,8 +446,18 @@
   }
 
   &.is-mini {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
+  }
+
+  &.is-md {
+    width: 38px;
+    height: 38px;
+  }
+
+  &.is-card-hero {
+    width: 48px;
+    height: 48px;
   }
 
   &.is-active {
@@ -804,17 +814,56 @@
 .v3-league-finals-bar {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   flex-wrap: wrap;
+}
+
+/* Badge Hero do Campeão no topo do Card da História Geral (Logo 48px + Nome do Time na Frente) */
+.v3-champ-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.55rem;
+  border-radius: 12px;
+  background: rgba(var(--champ-rgb, 234, 179, 8), 0.22);
+  border: 1px solid rgba(var(--champ-rgb, 234, 179, 8), 0.68);
+  box-shadow: 0 4px 18px rgba(var(--champ-rgb, 234, 179, 8), 0.26);
+
+  .v3-champ-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.15;
+  }
+
+  .v3-champ-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fde047;
+  }
+
+  .v3-champ-team-name {
+    font-family: var(--frq-font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--frq-fg);
+  }
 }
 
 .v3-finals-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
-  padding: 0.32rem 0.68rem;
-  border-radius: 10px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 12px;
   background: var(--frq-card);
   border: 1px solid var(--frq-border);
 }
@@ -822,24 +871,28 @@
 .v3-finalist {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.84rem;
-  font-weight: 600;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--frq-fg-secondary);
-  padding: 0.2rem 0.5rem;
-  border-radius: 7px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9px;
   border: 1px solid transparent;
   transition: all 0.2s ease;
 
   img {
-    width: 22px;
-    height: 22px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
+  }
+
+  .v3-finalist-name {
+    white-space: nowrap;
   }
 
   i {
     color: #fde047;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.6));
   }
 
@@ -853,12 +906,12 @@
 }
 
 .v3-finals-score-chip {
-  padding: 0.16rem 0.5rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 6px;
   background: var(--frq-muted);
   border: 1px solid var(--frq-border-strong);
   font-family: var(--frq-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--frq-gold-bright);
 }
@@ -867,12 +920,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.45rem;
-  padding: 0.65rem 0.7rem;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem;
   border-radius: 10px;
   background: var(--frq-card-elevated);
   border: 1px solid var(--frq-border);
-  min-height: 92px;
+  min-height: 112px;
 
   &.is-my-franchise {
     border-color: rgba(var(--award-team-rgb, 234, 179, 8), 0.62);
@@ -897,28 +950,22 @@
 
   .v3-hat-tag {
     font-family: var(--frq-font-display);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     color: var(--frq-gold-bright);
   }
 
-  .v3-hat-team-logo {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-  }
-
   .v3-hat-body {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     min-width: 0;
   }
 
   .v3-hat-avatar {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
     background: var(--frq-canvas);
@@ -932,15 +979,43 @@
   }
 
   .v3-hat-name {
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 0.84rem;
+    font-weight: 700;
     color: var(--frq-fg);
-    line-height: 1.25;
+    line-height: 1.2;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+  }
+
+  /* Linha dedicada da Franquia no Card de Prêmio: Logo Grande (28px) + Nome do Time na Frente */
+  .v3-hat-team-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.45rem;
+    margin-top: auto;
+    border-top: 1px solid var(--frq-border);
+    min-width: 0;
+  }
+
+  .v3-hat-team-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+  }
+
+  .v3-hat-team-name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--frq-fg-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .v3-hat-dash {
@@ -957,40 +1032,93 @@
 .v3-tbl-team-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
 
   img {
-    width: 20px;
-    height: 20px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
   }
 
   &.is-champ {
-    padding: 0.22rem 0.6rem;
-    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9px;
     background: rgba(var(--champ-rgb, 234, 179, 8), 0.18);
     border: 1px solid rgba(var(--champ-rgb, 234, 179, 8), 0.58);
     box-shadow: 0 0 12px rgba(var(--champ-rgb, 234, 179, 8), 0.22);
 
     strong {
       color: var(--frq-fg);
+      font-size: 0.88rem;
+      white-space: nowrap;
     }
 
     i {
       color: #fde047;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
     }
   }
 }
 
 .v3-tbl-finals-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.82rem;
   color: var(--frq-fg-secondary);
+  white-space: nowrap;
 
-  strong {
-    margin: 0 0.3rem;
+  .v3-tbl-finalist {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+
+    img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+  }
+
+  .v3-tbl-score {
+    margin: 0 0.2rem;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--frq-muted);
     font-family: var(--frq-font-mono);
+    color: var(--frq-gold-bright);
+  }
+}
+
+.v3-tbl-award-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 125px;
+
+  .v3-tbl-award-player {
+    font-size: 0.82rem;
+    font-weight: 700;
     color: var(--frq-fg);
+    white-space: nowrap;
+  }
+
+  .v3-tbl-award-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--frq-fg-secondary);
+    white-space: nowrap;
+
+    img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
   }
 }
 
