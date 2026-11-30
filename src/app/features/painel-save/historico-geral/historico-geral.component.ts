@@ -264,7 +264,7 @@ const NBA_TEAMS_INFO: { [key: string]: { abrev: string; sec: string; prim?: stri
   standalone: true,
   imports: [CommonModule, FormsModule], 
   templateUrl: './historico-geral.component.html',
-  styleUrls: ['./historico-geral.component.scss']
+  styleUrls: ['./historico-geral.component.scss', './painel-franquia.scss', './painel-global-v3.scss']
 })
 export class HistoricoGeralComponent implements OnInit {
   // Mobile Menu State
@@ -305,12 +305,20 @@ export class HistoricoGeralComponent implements OnInit {
     detalhes: ''
   };
 
-  public expandido = {
+  public expandido: Record<string, boolean> = {
     campeoes: false,
     mvps: false,
-    dpoys: false
+    dpoys: false,
+    fmvps: false,
+    roys: false,
+    sixthMen: false
   };
   temaEscuro = true;
+  modoVisualizacaoGeral: 'cards' | 'tabela' = 'cards';
+  filtroGeralTexto = '';
+  buscaTimeModal = '';
+  toasts: Array<{ id: number; mensagem: string; tipo: 'sucesso' | 'erro' | 'info' }> = [];
+  private toastSeq = 0;
 
   public mostrarModalRankings = false;
   
@@ -343,6 +351,8 @@ export class HistoricoGeralComponent implements OnInit {
   // --- Controle do Modal de Times ---
   modoPersonalizado = false;
   campanhasTime: ICampanhaFranquia[] = [];
+  modoVisualizacaoTemporadas: 'cards' | 'tabela' = 'cards';
+  filtroTemporadaTexto = '';
   carregandoTime = false;
   mostrarFormularioTime = false;
   fotosJogadoresCustom: Record<string, IJogadorFotoCustom> = {};
@@ -1015,6 +1025,23 @@ salvandoEdicaoFranquia = false;
     }
 
     const ctx = this.dynastyChartRef.nativeElement.getContext('2d');
+    const isLight = !this.temaEscuro;
+    const tickColor = isLight ? '#475569' : '#94a3b8';
+    const gridColor = isLight ? 'rgba(15, 23, 42, 0.07)' : 'rgba(255, 255, 255, 0.06)';
+    const pointDefaultBorder = isLight ? '#0f172a' : 'rgba(255, 255, 255, 0.85)';
+    const pointDefaultFill = isLight ? '#ffffff' : '#181a22';
+
+    const dynamicBgColors = campanhasOrdenadas.map(c =>
+      this.isCampanhaCampeao(c.resultado_playoffs) ? '#EAB308' : pointDefaultFill
+    );
+    const dynamicBorderColors = campanhasOrdenadas.map(c =>
+      this.isCampanhaCampeao(c.resultado_playoffs) ? '#FEF08A' : (corTime || pointDefaultBorder)
+    );
+
+    const areaGradient = ctx.createLinearGradient(0, 0, 0, 220);
+    areaGradient.addColorStop(0, `${corTime}40`);
+    areaGradient.addColorStop(1, `${corTime}00`);
+
     this.dynastyChartInstance = new Chart(ctx, {
       type: 'line',
       data: {
@@ -1024,27 +1051,29 @@ salvandoEdicaoFranquia = false;
             label: 'Vitórias',
             data: winsData,
             borderColor: corTime,
-            backgroundColor: 'transparent',
-            borderWidth: 3,
-            pointBackgroundColor: backgroundColors,
-            pointBorderColor: borderColors,
+            backgroundColor: areaGradient,
+            fill: true,
+            borderWidth: 2.5,
+            pointBackgroundColor: dynamicBgColors,
+            pointBorderColor: dynamicBorderColors,
+            pointBorderWidth: 2,
             pointRadius: pointRadius,
-            pointHoverRadius: 8,
-            tension: 0.3,
+            pointHoverRadius: 7,
+            tension: 0.32,
             yAxisID: 'y'
           },
           {
             label: 'Seed (Classificação)',
             data: seedData,
-            borderColor: corSecundaria,
-            borderDash: [5, 5],
+            borderColor: isLight ? '#64748b' : corSecundaria,
+            borderDash: [4, 4],
             backgroundColor: 'transparent',
-            borderWidth: 2,
-            pointBackgroundColor: corSecundaria,
+            borderWidth: 1.75,
+            pointBackgroundColor: isLight ? '#64748b' : corSecundaria,
             pointBorderColor: 'transparent',
-            pointRadius: 4,
-            pointHoverRadius: 6,
-            tension: 0.3,
+            pointRadius: 3,
+            pointHoverRadius: 5,
+            tension: 0.32,
             yAxisID: 'y1'
           }
         ]
@@ -1052,20 +1081,39 @@ salvandoEdicaoFranquia = false;
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
         plugins: {
-          legend: { 
+          legend: {
             display: true,
-            labels: { color: '#ccc', font: { size: 10 } }
+            align: 'end',
+            labels: {
+              color: tickColor,
+              boxWidth: 10,
+              boxHeight: 10,
+              usePointStyle: true,
+              font: { family: "'Barlow', sans-serif", size: 11, weight: '600' as any }
+            }
           },
           tooltip: {
+            backgroundColor: isLight ? 'rgba(15, 23, 42, 0.94)' : 'rgba(9, 9, 11, 0.94)',
+            titleColor: '#f8fafc',
+            bodyColor: '#e2e8f0',
+            borderColor: 'rgba(255, 255, 255, 0.12)',
+            borderWidth: 1,
+            padding: 10,
+            titleFont: { family: "'Barlow Condensed', sans-serif", size: 14, weight: '700' as any },
+            bodyFont: { family: "'Barlow', sans-serif", size: 12 },
             callbacks: {
               label: (context) => {
                 const idx = context.dataIndex;
                 const camp = campanhasOrdenadas[idx];
                 if (context.datasetIndex === 0) {
-                  return `Vitórias: ${camp.recorde_wl || '?'} - ${camp.resultado_playoffs || 'N/A'}`;
+                  return ` Campanha: ${camp.recorde_wl || '?'} • ${camp.resultado_playoffs || 'Sem Playoffs'}`;
                 } else {
-                  return `Seed: ${camp.rank_conferencia || 'N/A'}`;
+                  return ` Seed na Conferência: ${camp.rank_conferencia ? camp.rank_conferencia + 'º' : 'N/A'}`;
                 }
               }
             }
@@ -1078,8 +1126,8 @@ salvandoEdicaoFranquia = false;
             position: 'left',
             beginAtZero: true,
             max: 82,
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#ccc' }
+            grid: { color: gridColor },
+            ticks: { color: tickColor, font: { family: "'JetBrains Mono', monospace", size: 10 } }
           },
           y1: {
             type: 'linear',
@@ -1088,12 +1136,12 @@ salvandoEdicaoFranquia = false;
             reverse: true,
             min: 1,
             max: 15,
-            grid: { drawOnChartArea: false }, // only draw grid for one axis
-            ticks: { color: 'rgba(255, 255, 255, 0.6)', stepSize: 1 }
+            grid: { drawOnChartArea: false },
+            ticks: { color: tickColor, stepSize: 2, font: { family: "'JetBrains Mono', monospace", size: 10 } }
           },
           x: {
             grid: { display: false },
-            ticks: { color: '#ccc', maxRotation: 45, minRotation: 45 }
+            ticks: { color: tickColor, maxRotation: 40, minRotation: 0, font: { family: "'JetBrains Mono', monospace", size: 10 } }
           }
         }
       }
@@ -2183,6 +2231,169 @@ salvandoEdicaoFranquia = false;
     if (!resultado) return false;
     return resultado.toLowerCase().includes('vice'); 
   }
+
+  getPlayoffBadgeClass(resultado: string | null | undefined): string {
+    if (!resultado || resultado.trim() === '' || resultado.trim() === '—') return 'po-none';
+    if (this.isCampanhaCampeao(resultado)) return 'po-champion';
+    if (this.isCampanhaVice(resultado)) return 'po-finals';
+    const r = resultado.toLowerCase();
+    if (r.includes('final de conf') || r.includes('finais de conf') || r.includes('ecf') || r.includes('wcf')) {
+      return 'po-conf';
+    }
+    if (r.includes('lottery') || r.includes('loteria') || r.includes('fora') || r.includes('não') || r.includes('nao') || r.includes('play-in')) {
+      return 'po-missed';
+    }
+    return 'po-playoffs';
+  }
+
+  getResumoFranquia(): { vitorias: number; derrotas: number; pct: string; titulos: number } {
+    let vitorias = 0;
+    let derrotas = 0;
+    if (this.campanhasTime && this.campanhasTime.length > 0) {
+      for (const camp of this.campanhasTime) {
+        if (camp.recorde_wl) {
+          const partes = camp.recorde_wl.split('-').map(p => parseInt(p.trim(), 10));
+          if (partes.length >= 2 && !isNaN(partes[0]) && !isNaN(partes[1])) {
+            vitorias += partes[0];
+            derrotas += partes[1];
+          }
+        }
+      }
+    }
+    const total = vitorias + derrotas;
+    const pct = total > 0 ? ((vitorias / total) * 100).toFixed(1) + '%' : '—';
+    return {
+      vitorias,
+      derrotas,
+      pct,
+      titulos: this.getArrayTitulos().length
+    };
+  }
+
+  getCampanhasTimeFiltradas(): ICampanhaFranquia[] {
+    if (!this.campanhasTime) return [];
+    const termo = (this.filtroTemporadaTexto || '').trim().toLowerCase();
+    if (!termo) return this.campanhasTime;
+    return this.campanhasTime.filter(c => {
+      const campos = [
+        c.temporada,
+        c.recorde_wl,
+        c.resultado_playoffs,
+        c.pg,
+        c.sg,
+        c.sf,
+        c.pf,
+        c.c,
+        c.sexto_homem,
+        c.draftado,
+        c.observacoes
+      ];
+      return campos.some(val => val && String(val).toLowerCase().includes(termo));
+    });
+  }
+
+  getFrqOvrTierClass(ovr: number | null | undefined): string {
+    const val = this.sanitizarOvr(ovr);
+    if (!val) return 'frq-ovr-none';
+    if (val >= 95) return 'frq-ovr-legendary';
+    if (val >= 90) return 'frq-ovr-purple';
+    if (val >= 85) return 'frq-ovr-gold';
+    if (val >= 80) return 'frq-ovr-silver';
+    if (val >= 75) return 'frq-ovr-bronze';
+    return 'frq-ovr-base';
+  }
+
+  private parseHexRgb(hex: string): { r: number; g: number; b: number } | null {
+    const clean = (hex || '').trim().replace('#', '');
+    if (clean.length === 3) {
+      const r = parseInt(clean[0] + clean[0], 16);
+      const g = parseInt(clean[1] + clean[1], 16);
+      const b = parseInt(clean[2] + clean[2], 16);
+      return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+    }
+    if (clean.length === 6) {
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b) ? null : { r, g, b };
+    }
+    return null;
+  }
+
+  getCorCampeaoVisual(nomeTime: string | null | undefined): string {
+    const baseHex = this.getCorTimaNBA(nomeTime) || '#eab308';
+    const rgb = this.parseHexRgb(baseHex);
+    if (!rgb) return '#eab308';
+
+    // Pure black (ex: Brooklyn Nets #000000) gets crisp silver-white arena LED
+    if (rgb.r < 12 && rgb.g < 12 && rgb.b < 12) {
+      return '#e2e8f0';
+    }
+
+    // Ensure ultra-dark navies/purples/greens pop vividly on dark cards while keeping team hue
+    const lum = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+    if (lum < 60) {
+      const boost = Math.min(0.38, (68 - lum) / 140);
+      const nr = Math.round(rgb.r + (255 - rgb.r) * boost);
+      const ng = Math.round(rgb.g + (255 - rgb.g) * boost);
+      const nb = Math.round(rgb.b + (255 - rgb.b) * boost);
+      return `#${nr.toString(16).padStart(2, '0')}${ng.toString(16).padStart(2, '0')}${nb.toString(16).padStart(2, '0')}`;
+    }
+
+    return baseHex;
+  }
+
+  getCorCampeaoRgb(nomeTime: string | null | undefined): string {
+    const visualHex = this.getCorCampeaoVisual(nomeTime);
+    const rgb = this.parseHexRgb(visualHex);
+    if (!rgb) return '234, 179, 8';
+    return `${rgb.r}, ${rgb.g}, ${rgb.b}`;
+  }
+
+  getLogoMaskCss(nomeTime: string | null | undefined, temporada?: string): string | null {
+    const url = this.getLogoTime(nomeTime || '', temporada);
+    return url ? `url("${url}")` : null;
+  }
+
+  alternarCoroaCampanha(): void {
+    if (this.isCampanhaCampeao(this.novaCampanha.resultado_playoffs)) {
+      this.novaCampanha.resultado_playoffs = '';
+    } else {
+      this.novaCampanha.resultado_playoffs = 'Campeão da NBA!';
+    }
+  }
+
+  getFrqRoleClass(status: StatusElenco | string | null | undefined): string {
+    const legacy = this.getStatusBadgeClass((status as StatusElenco) || 'nenhum');
+    if (legacy === 'status-principal') return 'frq-role-1';
+    if (legacy === 'status-secundario') return 'frq-role-2';
+    if (legacy === 'status-terciario') return 'frq-role-3';
+    return 'frq-role-none';
+  }
+
+  getRecordeIcon(catId: string): string {
+    switch (catId) {
+      case 'pontos': return 'fa-fire';
+      case 'rebotes': return 'fa-magnet';
+      case 'assistencias': return 'fa-share';
+      case 'roubos': return 'fa-bolt';
+      case 'tocos': return 'fa-hand-paper';
+      case 'bolas3': return 'fa-bullseye';
+      default: return 'fa-star';
+    }
+  }
+
+  getRecordeUnidade(catId: string): string {
+    switch (catId) {
+      case 'pontos': return 'PTS';
+      case 'rebotes': return 'REB';
+      case 'assistencias': return 'AST';
+      case 'roubos': return 'STL';
+      case 'tocos': return 'BLK';
+      case 'bolas3': return '3PM';
+      default: return 'REC';
+    }
+  }
   
   getArrayTitulos(): any[] {
     if (!this.campanhasTime) return [];
@@ -2521,6 +2732,9 @@ salvandoEdicaoFranquia = false;
     this.temaEscuro = !this.temaEscuro;
     document.documentElement.setAttribute('data-theme', this.temaEscuro ? 'dark' : 'light');
     localStorage.setItem('tema', this.temaEscuro ? 'dark' : 'light');
+    if (this.abaAtiva !== 'geral' && this.abaAtiva !== 'lembrancas' && this.abaAtiva !== 'rankings') {
+      setTimeout(() => this.renderDynastyChart(), 50);
+    }
   }
 
   getCorTimaNBA(nomeTime: string | null | undefined): string | null {
@@ -3095,6 +3309,7 @@ Instruções Finais:
   idoloEvolucao: any = null;
   infograficoDados: any = null;
   @ViewChild('evolucaoChartCanvas') evolucaoChartCanvas!: ElementRef;
+  @ViewChild('fimDeEraContainer') fimDeEraContainer?: ElementRef<HTMLElement>;
 
   abrirGraficoEvolucao(lenda: any) {
     this.idoloEvolucao = lenda;
@@ -3220,7 +3435,7 @@ Instruções Finais:
   async gerarMancheteTemporada() {
     if (!this.campanhaManchete) return;
     if (!this.geminiService.isConfigurado()) {
-      alert('Configure a chave da API do Gemini nas configurações da franquia antes de gerar a manchete.');
+      this.mostrarToast('Configure a chave da API do Gemini nas configurações da liga antes de gerar a manchete.', 'info');
       return;
     }
 
@@ -3250,9 +3465,10 @@ Instruções Finais:
           .update({ narrativa_ia: texto })
           .eq('id', this.campanhaManchete.id);
       }
+      this.mostrarToast('Manchete esportiva gerada e salva!', 'sucesso');
     } catch (e) {
       console.error(e);
-      alert('Erro ao gerar manchete. Verifique o console ou a sua chave da API.');
+      this.mostrarToast('Erro ao gerar manchete. Verifique sua chave da API do Gemini.', 'erro');
     } finally {
       this.gerandoManchete = false;
       this.cdr.detectChanges();
@@ -3262,18 +3478,33 @@ Instruções Finais:
   salvarGeminiApiKey() {
     if (this.geminiApiKey && this.geminiApiKey.trim()) {
       this.geminiService.salvarApiKey(this.geminiApiKey.trim());
-      alert('Chave da API do Gemini salva com sucesso!');
+      this.mostrarToast('Chave da API do Gemini salva com sucesso!', 'sucesso');
     } else {
       this.geminiService.removerApiKey();
-      alert('Chave da API do Gemini removida!');
+      this.mostrarToast('Chave da API do Gemini removida.', 'info');
     }
   }
 
   gerandoInfografico: boolean = false;
 
+  mostrarToast(mensagem: string, tipo: 'sucesso' | 'erro' | 'info' = 'info'): void {
+    const id = ++this.toastSeq;
+    this.toasts.push({ id, mensagem, tipo });
+    this.cdr.detectChanges();
+    setTimeout(() => this.fecharToast(id), 4200);
+  }
+
+  fecharToast(id: number): void {
+    this.toasts = this.toasts.filter(t => t.id !== id);
+    this.cdr.detectChanges();
+  }
+
   abrirModalTrofeu(t: any) {
     this.trofeuSelecionado = t;
-    this.trofeuCampanha = t; // Mock
+    const campMatch = this.campanhasTime.find(c => c.temporada === t?.temporada) || t;
+    this.trofeuCampanha = campMatch;
+    const tempGlobal = this.temporadas.find(tg => tg.temporada === t?.temporada);
+    this.trofeuMVPFinais = tempGlobal?.finals_mvp || tempGlobal?.mvp || '';
     this.mostrarModalTrofeu = true;
   }
 
@@ -3282,12 +3513,190 @@ Instruções Finais:
     this.mostrarModalManchete = true;
   }
 
-  copiarPromptImagemIA(selectIA: string) {
-    // empty mock
+  async copiarPromptImagemIA(selectIA: string) {
+    const temp = selectIA
+      ? this.temporadas.find(t => String(t.id) === String(selectIA) || t.temporada === selectIA)
+      : this.temporadas[0];
+
+    if (!temp) {
+      this.mostrarToast('Escolha um ano com temporada registrada para gerar o prompt.', 'info');
+      return;
+    }
+
+    const campeao = temp.campeao_nba || 'NBA Champions';
+    const heroi = temp.finals_mvp || temp.mvp || 'the Finals MVP superstar';
+    const placar = temp.resultado_finais ? ` (${temp.resultado_finais})` : '';
+    const prompt = `Photorealistic Sports Illustrated editorial photo of ${heroi} wearing the ${campeao} jersey holding the golden Larry O'Brien NBA Championship trophy at center court during the ${temp.temporada} NBA Finals celebration${placar}, golden confetti falling from arena rafters, dramatic stadium rim lighting, 85mm lens, ultra-detailed, 8k.`;
+
+    try {
+      await navigator.clipboard.writeText(prompt);
+      this.mostrarToast(`Prompt da temporada ${temp.temporada} copiado para a área de transferência!`, 'sucesso');
+    } catch {
+      this.mostrarToast('Não foi possível acessar a área de transferência do navegador.', 'erro');
+    }
   }
 
-  gerarInfograficoFimDeEra() {
-    // empty mock
+  async gerarInfograficoFimDeEra() {
+    if (this.gerandoInfografico) return;
+    const nomeTime = this.getNomeAbaAtiva();
+    if (!nomeTime) return;
+
+    this.gerandoInfografico = true;
+    this.cdr.detectChanges();
+
+    try {
+      const resumo = this.getResumoFranquia();
+      const goat = this.lendasTime[0]?.nome || 'grandes estrelas';
+      let narrativa = `Foram ${this.campanhasTime.length} temporadas intensas sob o comando do ${nomeTime}, acumulando um retrospecto de ${resumo.vitorias}-${resumo.derrotas} (${resumo.pct}) e ${resumo.titulos} ${resumo.titulos === 1 ? 'título mundial' : 'títulos mundiais'} liderados por ${goat}.`;
+
+      const ultimaCamp = this.campanhasTime[0];
+      if (ultimaCamp?.narrativa_ia) {
+        narrativa = ultimaCamp.narrativa_ia;
+      }
+
+      this.infograficoDados = {
+        nomeTime,
+        temporadasCount: this.campanhasTime.length,
+        titulosCount: resumo.titulos,
+        idolosCount: this.lendasTime.length,
+        narrativaIa: narrativa,
+        topIdolos: this.lendasTime.slice(0, 3).map(l => ({
+          nome: l.nome,
+          categoria: l.categoria,
+          foto: this.getFotoJogador(l.nome),
+          campeao: l.anosTitulos?.length || 0,
+          mvp: l.anosMvp?.length || 0
+        }))
+      };
+
+      this.cdr.detectChanges();
+      await new Promise(resolve => setTimeout(resolve, 250));
+
+      const container = this.fimDeEraContainer?.nativeElement;
+      if (!container) {
+        throw new Error('Container de exportação não encontrado.');
+      }
+
+      container.style.setProperty('--infografico-cor', this.getCorAbaAtiva() || '#1d428a');
+      const { default: html2canvas } = await import('html2canvas');
+      const canvas = await html2canvas(container, {
+        scale: 1.5,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#09090b'
+      });
+
+      const link = document.createElement('a');
+      const slug = nomeTime.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      link.download = `fim-de-era-${slug}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      this.mostrarToast(`Pôster Fim de Era (${nomeTime}) exportado com sucesso!`, 'sucesso');
+    } catch (err) {
+      console.error('Erro ao gerar infográfico Fim de Era:', err);
+      this.mostrarToast('Erro ao renderizar a imagem Fim de Era.', 'erro');
+    } finally {
+      this.gerandoInfografico = false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  async excluirCampanhaTime(camp: ICampanhaFranquia, event?: Event): Promise<void> {
+    if (event) event.stopPropagation();
+    if (!camp.id || !this.ligaId) return;
+    if (!confirm(`Deseja realmente excluir o registro da temporada ${camp.temporada} desta franquia?`)) return;
+
+    try {
+      await this.supabaseService.deletarCampanhaFranquia(camp.id);
+      const timeAtivo = this.franquias.find(f => f.id === this.abaAtiva);
+      if (timeAtivo) {
+        const campanhasBrutas = await this.supabaseService.getCampanhasDaFranquia(this.ligaId, timeAtivo.nome);
+        this.campanhasTime = campanhasBrutas.map(c => this.normalizarCampanhaCarregada(c));
+        await this.sincronizarEAtualizarIdolos(timeAtivo.nome);
+        setTimeout(() => this.renderDynastyChart(), 80);
+      }
+      if (this.editandoIdTime === camp.id) {
+        this.cancelarEdicaoTime();
+      }
+      this.mostrarToast(`Temporada ${camp.temporada} removida da franquia.`, 'sucesso');
+    } catch (err) {
+      console.error('Erro ao excluir campanha:', err);
+      this.mostrarToast('Não foi possível excluir a temporada.', 'erro');
+    }
+  }
+
+  async excluirTemporadaGeral(temp: ITemporadaGeral, event?: Event): Promise<void> {
+    if (event) event.stopPropagation();
+    if (!temp.id || !this.ligaId) return;
+    if (!confirm(`Deseja realmente excluir a temporada ${temp.temporada} da História Geral da NBA?`)) return;
+
+    try {
+      await this.supabaseService.deletarTemporadaGeral(temp.id);
+      await this.carregarHistorico();
+      if (this.editandoIdGeral === temp.id) {
+        this.cancelarEdicaoGeral();
+      }
+      this.mostrarToast(`Temporada ${temp.temporada} excluída da História Geral.`, 'sucesso');
+    } catch (err) {
+      console.error('Erro ao excluir temporada geral:', err);
+      this.mostrarToast('Não foi possível excluir a temporada.', 'erro');
+    }
+  }
+
+  getTemporadasGeraisFiltradas(): ITemporadaGeral[] {
+    if (!this.temporadas) return [];
+    const termo = (this.filtroGeralTexto || '').trim().toLowerCase();
+    if (!termo) return this.temporadas;
+    return this.temporadas.filter(t => {
+      const campos = [
+        t.temporada,
+        t.campeao_nba,
+        t.campeao_oeste,
+        t.campeao_leste,
+        t.resultado_finais,
+        t.mvp,
+        t.finals_mvp,
+        t.rookie_of_the_year,
+        t.sixth_man,
+        t.dpoy,
+        t.mip,
+        t.executivo_do_ano
+      ];
+      return campos.some(v => v && String(v).toLowerCase().includes(termo));
+    });
+  }
+
+  getTimesPreDefinidosFiltrados(): any[] {
+    const termo = (this.buscaTimeModal || '').trim().toLowerCase();
+    if (!termo) return this.timesPreDefinidos;
+    return this.timesPreDefinidos.filter(t => t.nome.toLowerCase().includes(termo));
+  }
+
+  private agruparPremiosRanking(campo: keyof ITemporadaGeral): Array<{ nome: string; total: number }> {
+    const contagem: Record<string, { nome: string; total: number }> = {};
+    for (const t of this.temporadas || []) {
+      const bruto = t[campo];
+      if (!bruto || typeof bruto !== 'string') continue;
+      const limpo = this.limparNomeJogador(bruto).trim();
+      if (!limpo || limpo === '—' || limpo === '-') continue;
+      const chave = limpo.toLowerCase();
+      if (!contagem[chave]) contagem[chave] = { nome: limpo, total: 0 };
+      contagem[chave].total++;
+    }
+    return Object.values(contagem).sort((a, b) => b.total - a.total || a.nome.localeCompare(b.nome));
+  }
+
+  get topFinalsMVPs() {
+    return this.agruparPremiosRanking('finals_mvp');
+  }
+
+  get topROYs() {
+    return this.agruparPremiosRanking('rookie_of_the_year');
+  }
+
+  get topSixthMen() {
+    return this.agruparPremiosRanking('sixth_man');
   }
 
   // ====================================================

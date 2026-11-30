@@ -1,0 +1,4000 @@
+/* ==========================================================================
+   PAINEL DA FRANQUIA — Design System v3.0 (ui-ux-pro-max + ui-styling)
+   Aesthetic: NBA Broadcast Analytics × shadcn/ui Layered Surfaces
+   Typography: Barlow Condensed (Display) + Barlow (UI) + JetBrains Mono (Stats)
+   ========================================================================== */
+
+:host {
+  --frq-canvas: #09090b;
+  --frq-card: #111318;
+  --frq-card-elevated: #171a22;
+  --frq-card-hover: #1d212b;
+  --frq-input: #0c0e13;
+  --frq-muted: rgba(255, 255, 255, 0.04);
+  --frq-border: rgba(255, 255, 255, 0.08);
+  --frq-border-strong: rgba(255, 255, 255, 0.16);
+  --frq-fg: #f8fafc;
+  --frq-fg-secondary: #cbd5e1;
+  --frq-fg-muted: #94a3b8;
+  --frq-gold: #eab308;
+  --frq-gold-bright: #facc15;
+  --frq-gold-soft: rgba(234, 179, 8, 0.14);
+  --frq-silver: #cbd5e1;
+  --frq-bronze: #d97706;
+  --frq-win: #22c55e;
+  --frq-loss: #ef4444;
+  --frq-info: #3b82f6;
+  --frq-live: #dc2626;
+  --frq-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --frq-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --frq-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+
+  --frq-font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+  --frq-font-sans: 'Barlow', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --frq-font-mono: 'JetBrains Mono', monospace;
+}
+
+.painel-franquia {
+  font-family: var(--frq-font-sans);
+  color: var(--frq-fg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── LIGHT MODE SEMANTIC MAPPING (WCAG AA >= 4.5:1) ─────────────────────── */
+:host-context(.tema-claro),
+:host-context([data-theme='light']),
+.dashboard-layout.tema-claro,
+.tema-claro .painel-franquia {
+  --frq-canvas: #f4f6f9;
+  --frq-card: #ffffff;
+  --frq-card-elevated: #f8fafc;
+  --frq-card-hover: #f1f5f9;
+  --frq-input: #ffffff;
+  --frq-muted: rgba(15, 23, 42, 0.04);
+  --frq-border: #e2e8f0;
+  --frq-border-strong: #cbd5e1;
+  --frq-fg: #0f172a;
+  --frq-fg-secondary: #334155;
+  --frq-fg-muted: #64748b;
+  --frq-gold: #b45309;
+  --frq-gold-bright: #d97706;
+  --frq-gold-soft: rgba(217, 119, 6, 0.12);
+  --frq-win: #15803d;
+  --frq-loss: #dc2626;
+  --frq-info: #1d4ed8;
+  --frq-shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.06);
+  --frq-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --frq-shadow-lg: 0 24px 50px rgba(15, 23, 42, 0.18);
+}
+
+/* ─── FOCUS RING & SHARED PRIMITIVES (shadcn/ui style) ───────────────────── */
+:host {
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex='0'] {
+    &:focus-visible {
+      outline: 2px solid var(--frq-gold-bright);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.frq-btn-primary,
+.frq-btn-secondary,
+.frq-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--frq-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.frq-btn-primary {
+  background: var(--frq-gold-bright);
+  color: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(234, 179, 8, 0.25);
+
+  &:hover:not(:disabled) {
+    background: #fde047;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+  }
+}
+
+.frq-btn-secondary {
+  background: var(--frq-card-elevated);
+  color: var(--frq-fg);
+  border: 1px solid var(--frq-border-strong);
+
+  &:hover:not(:disabled) {
+    background: var(--frq-card-hover);
+    border-color: var(--frq-gold);
+    color: var(--frq-gold-bright);
+  }
+}
+
+.frq-btn-ghost {
+  background: transparent;
+  color: var(--frq-fg-secondary);
+  border: 1px solid var(--frq-border);
+
+  &:hover:not(:disabled) {
+    background: var(--frq-muted);
+    color: var(--frq-fg);
+  }
+}
+
+/* ==========================================================================
+   1. HERO BENTO BANNER DA FRANQUIA
+   ========================================================================== */
+.painel-franquia .team-banner.compact.frq-hero-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-top: 3px solid var(--team-color, #3b82f6);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin: 0;
+  box-shadow: var(--frq-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(520px circle at 0% 0%, var(--team-glow, rgba(59, 130, 246, 0.2)), transparent 65%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .banner-top-row,
+  .banner-bottom-row {
+    position: relative;
+    z-index: 1;
+  }
+
+  .banner-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--frq-border);
+    margin: 0;
+  }
+
+  .banner-branding {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    min-width: 0;
+  }
+
+  .frq-logo-frame {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+    background: var(--frq-card-elevated);
+    border: 1px solid var(--frq-border-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+
+  .compact-logo {
+    width: 100%;
+    height: 100%;
+    max-height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  }
+
+  .frq-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .frq-eyebrow {
+    font-family: var(--frq-font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--frq-fg-muted);
+  }
+
+  .compact-title {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--frq-fg);
+  }
+
+  .banner-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-family: var(--frq-font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    &.outline {
+      background: var(--frq-card-elevated);
+      border: 1px solid var(--frq-border-strong);
+      color: var(--frq-fg);
+
+      &:hover {
+        background: var(--frq-card-hover);
+        border-color: var(--frq-fg-muted);
+      }
+    }
+
+    &.btn-era {
+      background: var(--frq-gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--frq-gold-bright);
+
+      &:hover {
+        background: rgba(234, 179, 8, 0.22);
+        transform: translateY(-1px);
+      }
+    }
+
+    &.solid {
+      background: var(--frq-gold-bright);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #09090b;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.28);
+
+      &:hover {
+        background: #fde047;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(234, 179, 8, 0.4);
+      }
+    }
+  }
+
+  .banner-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+}
+
+.frq-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, auto));
+  gap: 0.65rem;
+
+  @media (max-width: 680px) {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+}
+
+.frq-kpi-pill {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .kpi-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--frq-fg-muted);
+  }
+
+  .kpi-value {
+    font-family: var(--frq-font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--frq-fg);
+
+    &.kpi-accent {
+      color: var(--frq-gold-bright);
+    }
+  }
+}
+
+.frq-honors-strip {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+
+  .bottom-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .item-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--frq-fg-muted);
+    margin: 0;
+  }
+
+  .item-content {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+}
+
+.frq-trophy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: var(--frq-gold-soft);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: var(--frq-gold-bright);
+  font-family: var(--frq-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+
+  .nba-trophy-logo {
+    height: 18px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(234, 179, 8, 0.24);
+  }
+
+  &.is-silver {
+    cursor: default;
+    background: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: var(--frq-fg-secondary);
+  }
+
+  &.is-exec {
+    cursor: default;
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+  }
+}
+
+.frq-retired-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--team-color, var(--frq-gold));
+  color: var(--frq-fg);
+  font-family: var(--frq-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 -2px 0 var(--team-color, var(--frq-gold));
+}
+
+/* ==========================================================================
+   2. BENTO ANALYTICS GRID (DINASTIA + RIVAIS DE PLAYOFFS)
+   ========================================================================== */
+.painel-franquia .frq-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.frq-surface-card {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--frq-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.frq-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  h4 {
+    margin: 2px 0 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--frq-fg);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    i {
+      color: var(--frq-gold-bright);
+      font-size: 1.05rem;
+    }
+  }
+}
+
+.frq-card-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--frq-fg-muted);
+}
+
+.frq-legend-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--frq-fg-muted);
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+
+  .gold-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--frq-gold-bright);
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
+  }
+}
+
+.frq-chart-canvas-wrap {
+  position: relative;
+  height: 230px;
+  width: 100%;
+}
+
+.frq-chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--frq-fg-muted);
+  background: var(--frq-card-elevated);
+  border: 1px dashed var(--frq-border-strong);
+  border-radius: 10px;
+  text-align: center;
+  padding: 1rem;
+
+  i {
+    font-size: 1.6rem;
+    opacity: 0.6;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+}
+
+.painel-franquia .chart-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--frq-fg-muted);
+}
+
+.frq-empty-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.25rem 1rem;
+  border: 1px dashed var(--frq-border-strong);
+  border-radius: 10px;
+  background: var(--frq-muted);
+  color: var(--frq-fg-muted);
+  text-align: center;
+
+  i {
+    font-size: 1.5rem;
+    opacity: 0.55;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+.frq-rivalry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 270px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.painel-franquia .rivalry-matchup {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  transition: border-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--frq-border-strong);
+  }
+}
+
+.rivalry-matchup-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.rivalry-teams {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  .rivalry-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .vs-badge {
+    font-family: var(--frq-font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--frq-muted);
+    border: 1px solid var(--frq-border);
+    color: var(--frq-fg-muted);
+  }
+
+  .rivalry-opp-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--frq-fg);
+  }
+}
+
+.rivalry-record-pill {
+  font-family: var(--frq-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--frq-muted);
+  border: 1px solid var(--frq-border-strong);
+  color: var(--frq-fg);
+
+  &.is-winning {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: var(--frq-win);
+  }
+
+  &.is-losing {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: var(--frq-loss);
+  }
+}
+
+.rivalry-series-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--frq-border);
+}
+
+.rivalry-serie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+
+  .serie-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .serie-year {
+    font-family: var(--frq-font-mono);
+    font-size: 0.75rem;
+    color: var(--frq-fg);
+  }
+
+  .serie-stage {
+    color: var(--frq-fg-secondary);
+  }
+
+  .serie-score {
+    font-family: var(--frq-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+
+    &.win {
+      color: var(--frq-win);
+    }
+
+    &.loss {
+      color: var(--frq-loss);
+    }
+  }
+
+  .serie-mvp {
+    font-size: 0.75rem;
+    color: var(--frq-fg-muted);
+
+    i {
+      color: var(--frq-gold-bright);
+    }
+  }
+}
+
+/* ==========================================================================
+   3. BARRA DE SUB-ABAS SEGMENTADAS + BOTÃO INSIDE THE NBA
+   ========================================================================== */
+.franquia-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.franquia-tabs-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+
+  .btn-franquia-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 38px;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--frq-fg-muted);
+    font-family: var(--frq-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+
+    i {
+      font-size: 0.9rem;
+    }
+
+    .tab-count {
+      font-family: var(--frq-font-mono);
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--frq-muted);
+      color: var(--frq-fg-muted);
+    }
+
+    &:hover:not(.ativo) {
+      color: var(--frq-fg);
+      background: var(--frq-muted);
+    }
+
+    &.ativo {
+      background: var(--frq-card-elevated);
+      color: var(--frq-fg);
+      border-color: var(--frq-border-strong);
+      box-shadow: var(--frq-shadow-sm);
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+
+      .tab-count {
+        background: var(--frq-gold-soft);
+        color: var(--frq-gold-bright);
+      }
+    }
+  }
+}
+
+.btn-tv-broadcast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.18), rgba(153, 27, 27, 0.28));
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+  font-family: var(--frq-font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  :host-context(.tema-claro) &,
+  .tema-claro & {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: frqLivePulse 1.8s ease-in-out infinite;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: #ef4444;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
+  }
+}
+
+@keyframes frqLivePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* ==========================================================================
+   4. SUB-ABA 1: GRID DE TEMPORADAS (CARDS DE ELENCO + TABELA COMPACTA)
+   ========================================================================== */
+.frq-seasons-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* OVR Pills & NBA 2K MyTEAM Card Tiers (75 Bronze | 80 Prata | 85 Ouro | 90 Roxa | 95+ Lendário) */
+.frq-ovr-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--frq-font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--frq-border-strong);
+  background: var(--frq-card-elevated);
+  color: var(--frq-fg);
+
+  &.is-mini {
+    font-size: 0.66rem;
+    padding: 1px 5px;
+  }
+
+  /* 75–79: BRONZE */
+  &.frq-ovr-bronze {
+    background: linear-gradient(135deg, #cd7f32 0%, #8b4513 100%);
+    border-color: #e09f5a;
+    color: #fff7ed;
+    box-shadow: 0 2px 8px rgba(205, 127, 50, 0.35);
+  }
+
+  /* 80–84: PRATA */
+  &.frq-ovr-silver {
+    background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
+    border-color: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 2px 8px rgba(203, 213, 225, 0.35);
+  }
+
+  /* 85–89: DOURADA */
+  &.frq-ovr-gold {
+    background: linear-gradient(135deg, #fef08a 0%, #eab308 55%, #b45309 100%);
+    border-color: #fef9c3;
+    color: #1c1917;
+    box-shadow: 0 2px 10px rgba(234, 179, 8, 0.45);
+  }
+
+  /* 90–94: ROXA (AMETISTA) */
+  &.frq-ovr-purple {
+    background: linear-gradient(135deg, #c084fc 0%, #7e22ce 100%);
+    border-color: #f0abfc;
+    color: #faf5ff;
+    box-shadow: 0 2px 12px rgba(168, 85, 247, 0.55);
+  }
+
+  /* 95–99: LENDÁRIO (PRISMA + OURO DIVINO) */
+  &.frq-ovr-legendary {
+    background: linear-gradient(125deg, #fef08a 0%, #f59e0b 32%, #f472b6 68%, #38bdf8 100%);
+    background-size: 220% 220%;
+    border-color: #ffffff;
+    color: #09090b;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.65), 0 0 8px rgba(232, 121, 249, 0.45);
+    animation: frqLegendaryPillShift 2.8s ease infinite;
+  }
+}
+
+@keyframes frqLegendaryPillShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes frqSpinBeam {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes frqCardSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes frqHoloFoil {
+  0% { background-position: 0% 0%, 50% 50%; }
+  100% { background-position: 200% 200%, 50% 50%; }
+}
+
+@keyframes frqChampHeaderPulse {
+  0%, 100% { box-shadow: inset 4px 0 0 var(--team-visual-color, var(--frq-gold-bright)), 0 6px 24px rgba(var(--team-rgb, 234, 179, 8), 0.2); }
+  50% { box-shadow: inset 4px 0 0 var(--team-visual-color, var(--frq-gold-bright)), 0 8px 32px rgba(var(--team-rgb, 234, 179, 8), 0.38); }
+}
+
+/* ─── SISTEMA DE CARTAS ANIMADAS (ELENCO + QUADRA + BANCO + TROFÉU) ──────── */
+.frq-slot-tile,
+.court-player-card,
+.v3-champ-starter {
+  &.frq-ovr-bronze,
+  &.frq-ovr-silver,
+  &.frq-ovr-gold,
+  &.frq-ovr-purple,
+  &.frq-ovr-legendary {
+    border-style: solid;
+
+    > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .frq-slot-name,
+    .cpc-role-name,
+    strong {
+      color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .frq-slot-pos {
+      color: rgba(248, 250, 252, 0.85);
+    }
+  }
+
+  /* 75–79: CARTA BRONZE */
+  &.frq-ovr-bronze {
+    background:
+      linear-gradient(125deg, rgba(255, 255, 255, 0) 30%, rgba(234, 158, 92, 0.16) 50%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(155deg, #3b2110 0%, #1d120b 55%, #4a2812 100%);
+    background-size: 240% 240%, 100% 100%;
+    border-color: rgba(205, 127, 50, 0.72);
+    box-shadow: 0 4px 14px rgba(180, 100, 35, 0.25), inset 0 1px 0 rgba(255, 210, 170, 0.2);
+    animation: frqCardSheen 6s ease-in-out infinite;
+  }
+
+  /* 80–84: CARTA PRATA */
+  &.frq-ovr-silver {
+    background:
+      linear-gradient(125deg, rgba(255, 255, 255, 0) 32%, rgba(241, 245, 249, 0.22) 50%, rgba(255, 255, 255, 0) 68%),
+      linear-gradient(155deg, #334155 0%, #151b26 55%, #475569 100%);
+    background-size: 240% 240%, 100% 100%;
+    border-color: rgba(226, 232, 240, 0.78);
+    box-shadow: 0 4px 16px rgba(148, 163, 184, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    animation: frqCardSheen 4.8s ease-in-out infinite;
+  }
+
+  /* 85–89: CARTA DOURADA */
+  &.frq-ovr-gold {
+    background:
+      linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(254, 240, 138, 0.28) 50%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(155deg, #4d3808 0%, #1f1705 54%, #6b4c0b 100%);
+    background-size: 250% 250%, 100% 100%;
+    border-color: rgba(250, 204, 21, 0.85);
+    box-shadow: 0 5px 18px rgba(234, 179, 8, 0.32), inset 0 1px 0 rgba(254, 249, 195, 0.35);
+    animation: frqCardSheen 3.6s ease-in-out infinite;
+  }
+
+  /* 90–94: CARTA ROXA / AMETISTA (FEIXE GIRATÓRIO ROXO) */
+  &.frq-ovr-purple {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: transparent;
+    background: #1a0b2e;
+    box-shadow: 0 6px 22px rgba(168, 85, 247, 0.4);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      height: 240%;
+      z-index: 0;
+      background: conic-gradient(from 0deg, transparent 45%, #9333ea 72%, #f0abfc 88%, #c084fc 96%, transparent 100%);
+      animation: frqSpinBeam 3.2s linear infinite;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 9px;
+      z-index: 1;
+      background:
+        linear-gradient(125deg, transparent 28%, rgba(232, 121, 249, 0.18) 48%, transparent 68%),
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.34) 0%, rgba(20, 9, 36, 0.96) 72%);
+      background-size: 240% 240%, 100% 100%;
+      animation: frqHoloFoil 4s linear infinite;
+      pointer-events: none;
+    }
+  }
+
+  /* 95–99: CARTA LENDÁRIA (PRISMA HOLOGRÁFICO + OURO SOLAR) */
+  &.frq-ovr-legendary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: transparent;
+    background: #171208;
+    box-shadow: 0 0 24px rgba(250, 204, 21, 0.44), 0 0 14px rgba(232, 121, 249, 0.3);
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 250%;
+      height: 250%;
+      z-index: 0;
+      background: conic-gradient(
+        from 0deg,
+        #fde047 0%,
+        #f59e0b 18%,
+        #ec4899 38%,
+        #38bdf8 58%,
+        #a855f7 78%,
+        #ffffff 90%,
+        #fde047 100%
+      );
+      animation: frqSpinBeam 2s linear infinite;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 9px;
+      z-index: 1;
+      background:
+        linear-gradient(
+          120deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.24) 30%,
+          rgba(250, 204, 21, 0.26) 38%,
+          rgba(56, 189, 248, 0.22) 46%,
+          rgba(236, 72, 153, 0.2) 54%,
+          transparent 64%
+        ),
+        radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.32) 0%, rgba(18, 14, 26, 0.96) 74%);
+      background-size: 260% 260%, 100% 100%;
+      animation: frqHoloFoil 2.6s linear infinite;
+      pointer-events: none;
+    }
+  }
+}
+
+/* Destaque sutil na célula da Tabela Compacta */
+.frq-tbl-player {
+  padding: 3px 7px 3px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: border-color 0.16s ease, background 0.16s ease;
+
+  &.frq-ovr-bronze {
+    background: rgba(205, 127, 50, 0.1);
+    border-color: rgba(205, 127, 50, 0.35);
+  }
+  &.frq-ovr-silver {
+    background: rgba(203, 213, 225, 0.1);
+    border-color: rgba(203, 213, 225, 0.35);
+  }
+  &.frq-ovr-gold {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: rgba(250, 204, 21, 0.45);
+  }
+  &.frq-ovr-purple {
+    background: rgba(168, 85, 247, 0.14);
+    border-color: rgba(192, 132, 252, 0.5);
+  }
+  &.frq-ovr-legendary {
+    background: linear-gradient(120deg, rgba(250, 204, 21, 0.18), rgba(236, 72, 153, 0.14), rgba(56, 189, 248, 0.14));
+    border-color: rgba(250, 204, 21, 0.72);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
+  }
+}
+
+.frq-inj-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.36);
+  color: #f87171;
+  font-family: var(--frq-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+
+  &.is-mini {
+    font-size: 0.62rem;
+    padding: 1px 4px;
+  }
+}
+
+/* Playoff Status Badge compartilhado entre Cards e Tabela */
+.po-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--frq-border-strong);
+  background: var(--frq-muted);
+  color: var(--frq-fg-secondary);
+  white-space: nowrap;
+
+  &.po-champion {
+    background: linear-gradient(135deg, rgba(var(--team-rgb, 234, 179, 8), 0.32), rgba(234, 179, 8, 0.18));
+    border-color: var(--team-visual-color, rgba(250, 204, 21, 0.65));
+    color: var(--frq-fg);
+    box-shadow: 0 0 14px rgba(var(--team-rgb, 234, 179, 8), 0.34);
+
+    i {
+      color: #fde047;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.65));
+    }
+  }
+
+  &.po-finals {
+    background: rgba(203, 213, 225, 0.14);
+    border-color: rgba(203, 213, 225, 0.4);
+    color: var(--frq-fg);
+  }
+
+  &.po-conf {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.38);
+    color: #60a5fa;
+  }
+
+  &.po-playoffs {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.32);
+    color: var(--frq-win);
+  }
+
+  &.po-missed {
+    opacity: 0.72;
+  }
+}
+
+/* Toolbar (Busca + Switch Cards/Tabela) */
+.frq-seasons-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.frq-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  max-width: 440px;
+
+  > i {
+    position: absolute;
+    left: 0.8rem;
+    color: var(--frq-fg-muted);
+    font-size: 0.82rem;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 36px;
+    padding: 0 2rem 0 2.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--frq-border-strong);
+    background: var(--frq-input);
+    color: var(--frq-fg);
+    font-family: var(--frq-font-sans);
+    font-size: 0.85rem;
+
+    &::placeholder {
+      color: var(--frq-fg-muted);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--frq-gold-bright);
+    }
+  }
+
+  .frq-search-clear {
+    position: absolute;
+    right: 0.4rem;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--frq-fg-muted);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--frq-fg);
+      background: var(--frq-muted);
+    }
+  }
+}
+
+.frq-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+
+  .frq-results-count {
+    font-family: var(--frq-font-mono);
+    font-size: 0.76rem;
+    color: var(--frq-fg-muted);
+  }
+}
+
+.frq-view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 30px;
+    padding: 0 0.75rem;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: var(--frq-fg-muted);
+    font-family: var(--frq-font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.active {
+      background: var(--frq-card);
+      color: var(--frq-fg);
+      box-shadow: var(--frq-shadow-sm);
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+    }
+  }
+}
+
+/* MODO 1: STACK DE CARDS DE TEMPORADA (SEM BARRA HORIZONTAL) */
+.frq-seasons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.frq-season-card {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--frq-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    border-color: var(--frq-border-strong);
+  }
+
+  &.is-champion {
+    border-color: rgba(var(--team-rgb, 234, 179, 8), 0.68);
+    box-shadow:
+      inset 4px 0 0 var(--team-visual-color, var(--frq-gold-bright)),
+      0 8px 26px rgba(var(--team-rgb, 234, 179, 8), 0.24);
+    animation: frqChampHeaderPulse 3.5s ease-in-out infinite;
+
+    .frq-season-card-head {
+      background:
+        linear-gradient(110deg, rgba(var(--team-rgb, 234, 179, 8), 0.32) 0%, rgba(var(--team-rgb, 234, 179, 8), 0.08) 48%, var(--frq-card-elevated) 85%);
+      border-bottom-color: rgba(var(--team-rgb, 234, 179, 8), 0.35);
+    }
+  }
+
+  &.is-finals {
+    box-shadow: inset 3px 0 0 var(--frq-silver), var(--frq-shadow-sm);
+  }
+}
+
+.frq-season-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+  background: var(--frq-card-elevated);
+  border-bottom: 1px solid var(--frq-border);
+}
+
+.frq-season-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  .frq-season-year {
+    font-family: var(--frq-font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--frq-fg);
+  }
+
+  .frq-season-wl-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 7px;
+    background: var(--frq-card);
+    border: 1px solid var(--frq-border);
+  }
+
+  .frq-season-wl {
+    font-family: var(--frq-font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--frq-fg);
+  }
+
+  .frq-season-seed {
+    font-family: var(--frq-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--frq-fg-muted);
+    padding-left: 0.45rem;
+    border-left: 1px solid var(--frq-border);
+  }
+}
+
+/* Grid de 7 posições (PG, SG, SF, PF, C, 6TH, DFT) */
+.frq-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0.95rem 1.15rem;
+
+  @media (max-width: 1220px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.frq-slot-tile {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:not(.is-empty):hover {
+    transform: translateY(-2px);
+    border-color: var(--frq-border-strong);
+  }
+
+  &.is-reserve {
+    background: var(--frq-muted);
+    border-style: dashed;
+  }
+
+  &.is-empty {
+    opacity: 0.55;
+  }
+
+  .frq-slot-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .frq-slot-pos {
+    font-family: var(--frq-font-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--frq-fg-muted);
+  }
+
+  .frq-slot-avatar-box {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    margin: 2px 0;
+  }
+
+  .frq-slot-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--frq-canvas);
+    border: 2px solid var(--frq-border-strong);
+
+    &.frq-role-1 {
+      border-color: #eab308;
+    }
+    &.frq-role-2 {
+      border-color: #cbd5e1;
+    }
+    &.frq-role-3 {
+      border-color: #d97706;
+    }
+  }
+
+  .frq-role-dot {
+    position: absolute;
+    bottom: -2px;
+    right: -4px;
+    min-width: 18px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--frq-font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+
+    &.frq-role-1 {
+      background: #eab308;
+      color: #09090b;
+    }
+    &.frq-role-2 {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+    &.frq-role-3 {
+      background: #d97706;
+      color: #ffffff;
+    }
+  }
+
+  .frq-slot-name {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--frq-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .frq-slot-empty-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    color: var(--frq-fg-muted);
+  }
+}
+
+.frq-season-card-notes {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: var(--frq-muted);
+  border-top: 1px solid var(--frq-border);
+  font-size: 0.78rem;
+  color: var(--frq-fg-muted);
+
+  i {
+    color: var(--frq-gold-bright);
+    flex-shrink: 0;
+  }
+}
+
+/* MODO 2: TABELA COMPACTA ISOLADA */
+.frq-table-card {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--frq-shadow-sm);
+}
+
+.frq-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.frq-seasons-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 1240px;
+
+  thead th {
+    background: var(--frq-card-elevated);
+    color: var(--frq-fg-muted);
+    font-family: var(--frq-font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.8rem 0.65rem;
+    text-align: left;
+    border-bottom: 1px solid var(--frq-border-strong);
+    white-space: nowrap;
+
+    &.col-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      padding-left: 1.1rem;
+    }
+  }
+
+  tbody tr {
+    td {
+      padding: 0.65rem 0.6rem;
+      border-bottom: 1px solid var(--frq-border);
+      vertical-align: middle;
+      background: var(--frq-card);
+      color: var(--frq-fg);
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &:hover td {
+      background: var(--frq-card-hover);
+    }
+
+    &.is-champion-row td {
+      background: rgba(var(--team-rgb, 234, 179, 8), 0.1);
+
+      &:first-child {
+        box-shadow: inset 4px 0 0 var(--team-visual-color, var(--frq-gold-bright));
+      }
+    }
+
+    &.is-finals-row td:first-child {
+      box-shadow: inset 3px 0 0 var(--frq-silver);
+    }
+  }
+
+  .col-sticky.cell-year {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    padding-left: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .year-label {
+    font-family: var(--frq-font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .cell-record {
+    white-space: nowrap;
+
+    .wl-text {
+      font-family: var(--frq-font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    .seed-pill {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--frq-muted);
+      border: 1px solid var(--frq-border-strong);
+      font-family: var(--frq-font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--frq-fg-secondary);
+    }
+  }
+
+  .empty-dash {
+    color: var(--frq-fg-muted);
+    opacity: 0.45;
+  }
+
+  .cell-obs {
+    max-width: 150px;
+
+    .obs-truncate {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.76rem;
+      color: var(--frq-fg-muted);
+    }
+  }
+
+  .col-actions {
+    padding-right: 1rem;
+    white-space: nowrap;
+  }
+}
+
+.frq-tbl-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 122px;
+
+  .frq-tbl-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--frq-canvas);
+    border: 1.5px solid var(--frq-border-strong);
+    flex-shrink: 0;
+
+    &.frq-role-1 {
+      border-color: #eab308;
+    }
+    &.frq-role-2 {
+      border-color: #cbd5e1;
+    }
+    &.frq-role-3 {
+      border-color: #d97706;
+    }
+  }
+
+  .frq-tbl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .frq-tbl-name {
+    max-width: 105px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--frq-fg);
+  }
+
+  .frq-tbl-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .frq-role-inline {
+    font-family: var(--frq-font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--frq-fg-muted);
+
+    &.frq-role-1 {
+      color: var(--frq-gold-bright);
+    }
+  }
+}
+
+.row-actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.row-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 7px;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border-strong);
+  color: var(--frq-fg-secondary);
+  font-family: var(--frq-font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: var(--frq-fg);
+    background: var(--frq-card-hover);
+    transform: translateY(-1px);
+  }
+
+  &.is-gold {
+    border-color: rgba(234, 179, 8, 0.4);
+    color: var(--frq-gold-bright);
+
+    &:hover {
+      background: var(--frq-gold-soft);
+    }
+  }
+
+  &.is-blue {
+    border-color: rgba(59, 130, 246, 0.38);
+    color: #60a5fa;
+
+    &:hover {
+      background: rgba(59, 130, 246, 0.14);
+    }
+  }
+}
+
+.frq-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--frq-card);
+  border: 1px dashed var(--frq-border-strong);
+  border-radius: 14px;
+  color: var(--frq-fg-muted);
+
+  > i {
+    font-size: 2rem;
+    color: var(--frq-gold-bright);
+    opacity: 0.8;
+  }
+
+  h4 {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--frq-fg);
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    max-width: 440px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   5. MODAL REGISTRAR ANO — MEIA-QUADRA TÁTICA + BANCO DE RESERVAS
+   ========================================================================== */
+.frq-campaign-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(5, 6, 10, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.frq-campaign-dialog {
+  width: min(1160px, 96vw);
+  max-height: 92vh;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border-strong);
+  border-top: 3px solid var(--team-color, #3b82f6);
+  border-radius: 16px;
+  box-shadow: var(--frq-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.frq-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--frq-card-elevated);
+  border-bottom: 1px solid var(--frq-border);
+  flex-shrink: 0;
+
+  .frq-dialog-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .frq-dialog-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  .frq-dialog-eyebrow {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--frq-fg-muted);
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--frq-fg);
+  }
+}
+
+.frq-dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--frq-border);
+  background: var(--frq-card);
+  color: var(--frq-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: var(--frq-fg);
+    border-color: var(--frq-border-strong);
+    background: var(--frq-card-hover);
+  }
+}
+
+.frq-dialog-body {
+  padding: 1.4rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.frq-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--frq-card-elevated);
+  border-top: 1px solid var(--frq-border);
+  flex-shrink: 0;
+}
+
+.frq-form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.frq-block-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  h4 {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--frq-fg);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    i {
+      color: var(--frq-gold-bright);
+    }
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: var(--frq-fg-muted);
+  }
+}
+
+.frq-season-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 1rem;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+
+  &.is-champ-season {
+    border-color: var(--team-visual-color, var(--frq-gold-bright));
+    background: linear-gradient(115deg, rgba(var(--team-rgb, 234, 179, 8), 0.24) 0%, var(--frq-card-elevated) 65%);
+    box-shadow: 0 0 24px rgba(var(--team-rgb, 234, 179, 8), 0.28);
+  }
+
+  .frq-playoffs-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .frq-crown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--frq-border-strong);
+    background: var(--frq-card);
+    color: var(--frq-fg-muted);
+    font-family: var(--frq-font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+
+    &:hover {
+      border-color: var(--team-visual-color, var(--frq-gold-bright));
+      color: var(--frq-fg);
+    }
+
+    &.active {
+      background: var(--team-visual-color, var(--frq-gold-bright));
+      border-color: var(--team-visual-color, var(--frq-gold-bright));
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 12px rgba(var(--team-rgb, 234, 179, 8), 0.55);
+
+      i {
+        color: #fde047;
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.frq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--frq-fg-secondary);
+  }
+
+  input,
+  select {
+    height: 40px;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--frq-border-strong);
+    background: var(--frq-input);
+    color: var(--frq-fg);
+    font-family: var(--frq-font-sans);
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: var(--frq-fg-muted);
+      opacity: 0.7;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--frq-gold-bright);
+      box-shadow: 0 0 0 3px var(--frq-gold-soft);
+    }
+  }
+}
+
+/* ── ARENA TÁTICA: QUADRINHA + BANCO DE RESERVAS ─────────────────────────── */
+.frq-tactical-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.95fr);
+  gap: 1.15rem;
+  align-items: stretch;
+
+  @media (max-width: 980px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A QUADRINHA (HALF-COURT) */
+.frq-halfcourt {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(234, 179, 8, 0.32);
+  padding: 2.6rem 1.15rem 1.35rem;
+  /* Textura sutil de quadra hardwood escura + foco de arena */
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.05) 0%, transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(180, 130, 70, 0.05) 0px,
+      rgba(180, 130, 70, 0.05) 28px,
+      rgba(120, 82, 40, 0.08) 28px,
+      rgba(120, 82, 40, 0.08) 56px
+    ),
+    linear-gradient(180deg, #13161f 0%, #0d1017 100%);
+  box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.65);
+
+  .frq-court-tag {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.9rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(9, 9, 11, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
+    font-family: var(--frq-font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+
+    .live-court-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+  }
+
+  .frq-court-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+
+    .court-paint-fill {
+      fill: var(--team-color, #3b82f6);
+      fill-opacity: 0.14;
+    }
+
+    .court-line {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.2);
+      stroke-width: 2;
+    }
+
+    .court-line-dashed {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.15);
+      stroke-width: 1.75;
+      stroke-dasharray: 6 6;
+    }
+
+    .court-rim {
+      fill: none;
+      stroke: rgba(249, 115, 22, 0.65);
+      stroke-width: 2.5;
+    }
+  }
+
+  .frq-court-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+    filter: saturate(1.2);
+  }
+}
+
+/* Formação Tática 1-2-2 em CSS Grid (zero colisão ao abrir lesão!) */
+.frq-court-formation {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+
+  .frq-zone-pg {
+    grid-column: 2 / 6;
+    max-width: 280px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .frq-zone-sg {
+    grid-column: 1 / 4;
+  }
+
+  .frq-zone-sf {
+    grid-column: 4 / 7;
+  }
+
+  .frq-zone-pf {
+    grid-column: 1 / 4;
+  }
+
+  .frq-zone-c {
+    grid-column: 4 / 7;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+
+    .frq-zone-pg,
+    .frq-zone-sg,
+    .frq-zone-sf,
+    .frq-zone-pf,
+    .frq-zone-c {
+      grid-column: 1 / -1;
+      max-width: 100%;
+    }
+  }
+}
+
+/* CARD DE JOGADOR NA QUADRA E NO BANCO */
+.court-player-card {
+  background: rgba(15, 18, 25, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  padding: 0.7rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &.is-bench-card {
+    background: var(--frq-card);
+    border-color: var(--frq-border-strong);
+    box-shadow: var(--frq-shadow-sm);
+  }
+
+  &.has-player {
+    border-color: rgba(234, 179, 8, 0.45);
+  }
+
+  &.is-injured {
+    border-color: rgba(239, 68, 68, 0.55);
+  }
+
+  .cpc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .cpc-pos-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .cpc-pos-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: rgba(234, 179, 8, 0.18);
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    color: #facc15;
+    font-family: var(--frq-font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .cpc-role-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &.is-bench-card .cpc-role-name {
+    color: var(--frq-fg-secondary);
+  }
+
+  .cpc-injury-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    &:hover {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    &.active {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+  }
+
+  .cpc-main-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cpc-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    color: #64748b;
+    font-size: 0.85rem;
+
+    .cpc-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .cpc-name-wrap {
+    flex: 1;
+    min-width: 0;
+
+    input {
+      width: 100%;
+      height: 34px;
+      padding: 0 0.6rem;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.42);
+      color: #f8fafc;
+      font-family: var(--frq-font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: #64748b;
+        font-weight: 400;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: #facc15;
+      }
+    }
+  }
+
+  &.is-bench-card .cpc-name-wrap input {
+    background: var(--frq-input);
+    border-color: var(--frq-border-strong);
+    color: var(--frq-fg);
+  }
+
+  .cpc-meta-row {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .cpc-ovr-box,
+  .cpc-status-box {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    padding: 2px 6px;
+    height: 32px;
+    box-sizing: border-box;
+  }
+
+  &.is-bench-card .cpc-ovr-box,
+  &.is-bench-card .cpc-status-box {
+    background: var(--frq-input);
+    border-color: var(--frq-border);
+  }
+
+  .cpc-mini-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  .cpc-ovr-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #facc15;
+    font-family: var(--frq-font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0;
+    text-align: right;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .cpc-status-box select {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: var(--frq-font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    option {
+      background: #111318;
+      color: #f8fafc;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &.is-bench-card .cpc-status-box select {
+    color: var(--frq-fg);
+  }
+
+  .cpc-injury-drawer {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed rgba(239, 68, 68, 0.35);
+
+    input {
+      height: 30px;
+      padding: 0 0.5rem;
+      border-radius: 6px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(127, 29, 29, 0.22);
+      color: #fecaca;
+      font-size: 0.76rem;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: rgba(254, 202, 202, 0.6);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: #f87171;
+      }
+    }
+  }
+}
+
+/* LATERAL: BANCO DE RESERVAS & DRAFT */
+.frq-sideline-bench {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border-strong);
+  border-left: 3px dashed var(--frq-gold);
+  border-radius: 14px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+
+  .frq-bench-header {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--frq-border);
+
+    .bench-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+
+      h5 {
+        margin: 0;
+        font-family: var(--frq-font-display);
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--frq-fg);
+      }
+    }
+
+    p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--frq-fg-muted);
+    }
+  }
+
+  .frq-bench-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .frq-bench-notes {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--frq-fg-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--frq-border-strong);
+      background: var(--frq-input);
+      color: var(--frq-fg);
+      font-family: var(--frq-font-sans);
+      font-size: 0.82rem;
+      padding: 0.6rem 0.75rem;
+      resize: vertical;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: var(--frq-fg-muted);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--frq-gold-bright);
+      }
+    }
+  }
+}
+
+/* FOTOS PERSONALIZADAS DO ELENCO NO MODAL */
+.frq-campaign-dialog .roster-photo-section {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+
+  .roster-photo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    h4 {
+      margin: 0;
+      font-family: var(--frq-font-display);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      color: var(--frq-fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+    }
+
+    .roster-photo-hint {
+      margin: 0.25rem 0 0;
+      font-size: 0.8rem;
+      color: var(--frq-fg-muted);
+      max-width: 620px;
+    }
+  }
+
+  .roster-photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border: 1px dashed var(--frq-border-strong);
+    color: var(--frq-fg-muted);
+    font-size: 0.84rem;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   6. BANNERS DE SEÇÃO + SUB-ABAS ÍDOLOS, TROFÉUS E RECORDES (100% ISOLADAS)
+   ========================================================================== */
+.frq-section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.2rem 1.5rem;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-left: 4px solid var(--team-color, var(--frq-gold));
+  border-radius: 14px;
+
+  .frq-section-banner-titles {
+    h3 {
+      margin: 2px 0 0;
+      font-family: var(--frq-font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--frq-fg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      font-size: 0.86rem;
+      color: var(--frq-fg-muted);
+    }
+  }
+
+  .frq-section-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* ── SUB-ABA 2: ÍDOLOS & GESTÃO ───────────────────────────────────────────── */
+.frq-hof-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Teto da Arena (Rafters) */
+.frq-rafters-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(600px circle at 50% 0%, var(--team-glow, rgba(234, 179, 8, 0.16)), transparent 70%),
+    linear-gradient(180deg, #0b0e15 0%, #111520 100%);
+  padding: 1.15rem 1.4rem 1.4rem;
+  box-shadow: inset 0 12px 30px rgba(0, 0, 0, 0.5);
+
+  .frq-rafters-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .frq-rafters-label {
+    font-family: var(--frq-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #facc15;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .frq-rafters-meta {
+    font-family: var(--frq-font-mono);
+    font-size: 0.74rem;
+    color: #94a3b8;
+  }
+
+  .frq-rafters-hangers {
+    display: flex;
+    align-items: stretch;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+}
+
+.frq-champ-banner,
+.frq-retired-banner {
+  position: relative;
+  appearance: none;
+  width: 98px;
+  min-height: 126px;
+  padding: 0.65rem 0.5rem 0.75rem;
+  border-radius: 4px 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  .frq-banner-rod {
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.frq-champ-banner {
+  background: linear-gradient(180deg, #1e2433 0%, #0f131c 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #f8fafc;
+
+  .frq-banner-season {
+    font-family: var(--frq-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fde047;
+    margin-top: 2px;
+  }
+
+  .frq-banner-trophy {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(234, 179, 8, 0.35));
+  }
+
+  .frq-banner-caption {
+    font-family: var(--frq-font-display);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #e2e8f0;
+    line-height: 1.1;
+  }
+}
+
+.frq-retired-banner {
+  background: linear-gradient(180deg, var(--team-color, #1e3a8a) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1.5px solid var(--team-secondary, rgba(255, 255, 255, 0.5));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+
+  .frq-jersey-surname {
+    font-family: var(--frq-font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    max-width: 84px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .frq-jersey-num {
+    font-family: var(--frq-font-display);
+    font-size: 2.35rem;
+    font-weight: 800;
+    line-height: 0.95;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .frq-jersey-sub {
+    font-family: var(--frq-font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+}
+
+/* Showcase de Ídolos (Top 3 + Demais) */
+.frq-hof-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.frq-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: stretch;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.frq-idol-hero-card {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border-strong);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  box-shadow: var(--frq-shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--frq-shadow-md);
+  }
+
+  &.is-rank-1 {
+    border-color: rgba(234, 179, 8, 0.6);
+    background:
+      radial-gradient(280px circle at 50% 0%, rgba(234, 179, 8, 0.14), transparent 70%),
+      var(--frq-card);
+
+    .frq-idol-rank-pill {
+      background: linear-gradient(90deg, #facc15, #eab308);
+      color: #09090b;
+      border-color: transparent;
+    }
+
+    .frq-idol-portrait-ring {
+      border-color: #facc15;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.22);
+    }
+  }
+
+  &.is-rank-2 {
+    border-color: rgba(203, 213, 225, 0.45);
+    background:
+      radial-gradient(260px circle at 50% 0%, rgba(203, 213, 225, 0.1), transparent 70%),
+      var(--frq-card);
+
+    .frq-idol-rank-pill {
+      background: rgba(203, 213, 225, 0.2);
+      color: var(--frq-fg);
+      border-color: rgba(203, 213, 225, 0.45);
+    }
+
+    .frq-idol-portrait-ring {
+      border-color: #cbd5e1;
+    }
+  }
+
+  &.is-rank-3 {
+    border-color: rgba(217, 119, 6, 0.5);
+    background:
+      radial-gradient(260px circle at 50% 0%, rgba(217, 119, 6, 0.12), transparent 70%),
+      var(--frq-card);
+
+    .frq-idol-rank-pill {
+      background: rgba(217, 119, 6, 0.2);
+      color: #fbbf24;
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    .frq-idol-portrait-ring {
+      border-color: #d97706;
+    }
+  }
+
+  .frq-idol-card-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .frq-idol-rank-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--frq-font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--frq-border);
+  }
+
+  .frq-idol-portrait-ring {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--frq-card-elevated);
+    border: 2.5px solid var(--frq-border-strong);
+    margin: 0.35rem 0 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .frq-idol-portrait {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--frq-canvas);
+  }
+
+  .frq-idol-name {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: var(--frq-fg);
+  }
+
+  .frq-idol-tier-badge {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--frq-muted);
+    border: 1px solid var(--frq-border-strong);
+    color: var(--frq-fg-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .frq-idol-quote {
+    margin: 0.15rem 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--frq-fg-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .frq-idol-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--frq-border);
+    border-bottom: 1px solid var(--frq-border);
+    margin-top: auto;
+
+    .frq-idol-metric {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .m-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--frq-fg-muted);
+    }
+
+    .m-val {
+      font-family: var(--frq-font-mono);
+      font-size: 0.8rem;
+      color: var(--frq-gold-bright);
+    }
+  }
+
+  .frq-idol-accolades {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .frq-idol-card-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.35rem;
+
+    .frq-idol-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--frq-border-strong);
+      background: var(--frq-card-elevated);
+      color: var(--frq-fg-secondary);
+      font-family: var(--frq-font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--frq-gold-bright);
+        border-color: var(--frq-gold);
+      }
+    }
+
+    .frq-idol-edit-link {
+      margin-left: auto;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--frq-fg-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+  }
+}
+
+.frq-idol-jersey-tag {
+  font-family: var(--frq-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--team-color, var(--frq-gold));
+  color: var(--frq-fg);
+}
+
+.frq-accolade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  font-family: var(--frq-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--frq-fg);
+
+  &.is-mini {
+    padding: 1px 6px;
+    font-size: 0.66rem;
+  }
+
+  &.is-ring i,
+  &.is-mvp i {
+    color: #facc15;
+  }
+  &.is-dpoy i {
+    color: #60a5fa;
+  }
+  &.is-roy i {
+    color: #34d399;
+  }
+  &.is-6th i {
+    color: #cbd5e1;
+  }
+}
+
+/* Lista Secundária de Ídolos (#4 em diante) */
+.frq-hof-secondary-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  .frq-subgrid-heading {
+    margin: 0;
+    font-family: var(--frq-font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--frq-fg-muted);
+  }
+}
+
+.frq-legends-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.85rem;
+}
+
+.frq-idol-row-card {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--frq-border-strong);
+  }
+
+  .frq-row-rank {
+    font-family: var(--frq-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--frq-fg-muted);
+    min-width: 24px;
+  }
+
+  .frq-row-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--frq-canvas);
+    border: 2px solid var(--frq-border-strong);
+    flex-shrink: 0;
+  }
+
+  .frq-row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .frq-row-title-line {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    h4 {
+      margin: 0;
+      font-family: var(--frq-font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--frq-fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .frq-row-cat {
+    font-size: 0.74rem;
+    color: var(--frq-fg-muted);
+  }
+
+  .frq-row-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .frq-row-chart-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--frq-border-strong);
+    background: var(--frq-card-elevated);
+    color: var(--frq-fg-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:hover {
+      color: var(--frq-gold-bright);
+      border-color: var(--frq-gold);
+    }
+  }
+}
+
+/* Modal Limpo de Ídolo */
+.frq-idol-dialog {
+  width: min(640px, 95vw);
+
+  .frq-idol-modal-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--frq-gold-bright);
+  }
+
+  .frq-idol-modal-head-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .frq-score-pill {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--frq-gold-soft);
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    color: var(--frq-gold-bright);
+    font-family: var(--frq-font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .frq-idol-modal-trophies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: var(--frq-card-elevated);
+    border: 1px solid var(--frq-border);
+  }
+
+  .frq-modal-award-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: var(--frq-card);
+    border: 1px solid var(--frq-border-strong);
+    font-family: var(--frq-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--frq-fg);
+
+    img {
+      height: 16px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    &.is-gold {
+      background: var(--frq-gold-soft);
+      border-color: rgba(234, 179, 8, 0.4);
+      color: var(--frq-gold-bright);
+    }
+  }
+
+  .frq-idol-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+
+    @media (max-width: 560px) {
+      grid-template-columns: 1fr;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--frq-border-strong);
+      background: var(--frq-input);
+      color: var(--frq-fg);
+      font-family: var(--frq-font-sans);
+      font-size: 0.875rem;
+      padding: 0.65rem 0.75rem;
+      resize: vertical;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: var(--frq-gold-bright);
+      }
+    }
+
+    .frq-field-hint {
+      font-size: 0.75rem;
+      color: var(--frq-fg-muted);
+    }
+  }
+
+  .frq-dialog-footer-split {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .frq-footer-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+  }
+}
+
+.frq-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  color: #f87171;
+  font-family: var(--frq-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #ef4444;
+  }
+}
+
+/* Timeline da Gestão (Front Office Feed 100% Isolado) */
+.frq-fo-feed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-left: 0.5rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 23px;
+    width: 2px;
+    background: var(--frq-border-strong);
+  }
+}
+
+.frq-fo-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+
+  .frq-fo-marker {
+    position: relative;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--frq-card-elevated);
+    border: 1.5px solid var(--frq-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--frq-fg-secondary);
+  }
+
+  &.is-trade .frq-fo-marker {
+    border-color: rgba(244, 63, 94, 0.5);
+    color: #fb7185;
+    background: rgba(244, 63, 94, 0.12);
+  }
+
+  &.is-draft .frq-fo-marker {
+    border-color: rgba(59, 130, 246, 0.5);
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+  }
+
+  &.is-free_agency .frq-fo-marker {
+    border-color: rgba(16, 185, 129, 0.5);
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+  }
+
+  &.is-extension .frq-fo-marker {
+    border-color: rgba(168, 85, 247, 0.5);
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.12);
+  }
+}
+
+.frq-fo-card {
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--frq-border-strong);
+  }
+
+  .frq-fo-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .frq-fo-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .frq-fo-season {
+    font-family: var(--frq-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--frq-fg);
+  }
+
+  .frq-fo-type-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    &.is-trade {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+    }
+    &.is-draft {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+    }
+    &.is-free_agency {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+    &.is-extension {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+    }
+  }
+
+  .frq-fo-delete {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--frq-fg-muted);
+    cursor: pointer;
+
+    &:hover {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+  }
+
+  .frq-fo-athlete-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    .frq-fo-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--frq-canvas);
+      border: 1px solid var(--frq-border-strong);
+    }
+
+    .frq-fo-player {
+      margin: 0;
+      font-family: var(--frq-font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--frq-fg);
+    }
+  }
+
+  .frq-fo-details {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--frq-fg-secondary);
+  }
+}
+
+/* ── SUB-ABA 3: VITRINE DE TROFÉUS ────────────────────────────────────────── */
+.frq-trophies-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.frq-trophy-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+
+  @media (max-width: 820px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.frq-trophy-kpi {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &.is-gold {
+    border-color: rgba(234, 179, 8, 0.45);
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), var(--frq-card));
+
+    .tk-val {
+      color: var(--frq-gold-bright);
+    }
+  }
+
+  .tk-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--frq-fg-muted);
+  }
+
+  .tk-val {
+    font-family: var(--frq-font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--frq-fg);
+  }
+}
+
+.frq-trophy-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.frq-trophy-group {
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &.is-major {
+    border-color: rgba(234, 179, 8, 0.38);
+  }
+
+  .frq-trophy-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--frq-border);
+
+    h4 {
+      margin: 0;
+      font-family: var(--frq-font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--frq-fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        color: var(--frq-gold-bright);
+      }
+    }
+
+    .frq-trophy-group-count {
+      font-family: var(--frq-font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--frq-gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--frq-gold-bright);
+    }
+  }
+}
+
+.frq-pedestal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 0.9rem;
+}
+
+.frq-pedestal-btn {
+  appearance: none;
+  background: var(--frq-card-elevated);
+  border: 1px solid var(--frq-border);
+  border-radius: 12px;
+  padding: 1rem 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: var(--frq-fg);
+  text-align: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--frq-gold);
+    box-shadow: var(--frq-shadow-md);
+
+    .frq-pedestal-img {
+      transform: scale(1.06);
+    }
+  }
+
+  .frq-pedestal-stage {
+    position: relative;
+    height: 96px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frq-pedestal-halo {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.28) 0%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .frq-pedestal-img {
+    position: relative;
+    z-index: 1;
+    max-height: 88px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+    transition: transform 0.2s ease;
+  }
+
+  .frq-pedestal-plaque {
+    width: 100%;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--frq-border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .frq-pedestal-winner {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--frq-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .frq-pedestal-year {
+    font-family: var(--frq-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--frq-gold-bright);
+  }
+}
+
+/* ── SUB-ABA 4: LIVRO DE RECORDES (SINGLE-GAME) ───────────────────────────── */
+.frq-records-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.frq-records-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media (max-width: 1040px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.frq-record-tile {
+  appearance: none;
+  width: 100%;
+  background: var(--frq-card);
+  border: 1px solid var(--frq-border);
+  border-top: 3px solid var(--team-color, var(--frq-gold));
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--frq-fg);
+  box-shadow: var(--frq-shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--frq-border-strong);
+    box-shadow: var(--frq-shadow-md);
+
+    .frq-record-edit-pill {
+      border-color: var(--frq-gold);
+      color: var(--frq-gold-bright);
+    }
+  }
+
+  .frq-record-tile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .frq-record-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .frq-record-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--frq-card-elevated);
+    border: 1px solid var(--frq-border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--frq-gold-bright);
+    font-size: 0.82rem;
+  }
+
+  .frq-record-title {
+    font-family: var(--frq-font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--frq-fg-secondary);
+  }
+
+  .frq-record-edit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--frq-card-elevated);
+    border: 1px solid var(--frq-border);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--frq-fg-muted);
+    transition: all 0.15s ease;
+  }
+
+  .frq-record-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.25rem 0;
+  }
+
+  .frq-record-stat-block {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .frq-record-number {
+    font-family: var(--frq-font-display);
+    font-size: 3.75rem;
+    font-weight: 800;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    color: var(--frq-gold-bright);
+  }
+
+  .frq-record-unit {
+    font-family: var(--frq-font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--frq-fg-muted);
+  }
+
+  .frq-record-avatar-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    padding: 2px;
+    background: var(--frq-card-elevated);
+    border: 2px solid var(--team-color, var(--frq-gold));
+    flex-shrink: 0;
+  }
+
+  .frq-record-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--frq-canvas);
+  }
+
+  .frq-record-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--frq-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .frq-record-holder {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--frq-fg);
+  }
+
+  .frq-record-matchup {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-family: var(--frq-font-mono);
+    font-size: 0.72rem;
+    color: var(--frq-fg-muted);
+  }
+
+  .frq-record-vs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--frq-fg-secondary);
+
+    .frq-vs-mini-logo {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+  }
+
+  .frq-record-empty {
+    min-height: 132px;
+    border: 1px dashed var(--frq-border-strong);
+    border-radius: 10px;
+    background: var(--frq-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    padding: 1rem;
+
+    .frq-record-empty-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--frq-card-elevated);
+      border: 1px solid var(--frq-border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--frq-gold-bright);
+      margin-bottom: 4px;
+    }
+
+    strong {
+      font-size: 0.86rem;
+      color: var(--frq-fg);
+    }
+
+    span {
+      font-size: 0.74rem;
+      color: var(--frq-fg-muted);
+    }
+  }
+}
+
+/* ─── REDUCED MOTION ACCESSIBILITY ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

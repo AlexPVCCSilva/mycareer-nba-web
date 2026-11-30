@@ -1,33 +1,60 @@
 ﻿<div class="login-immersive-container">
-  
+
   <!-- Cinematic Background -->
-  <div class="cinematic-bg">
+  <div class="cinematic-bg" aria-hidden="true">
     <div class="bg-overlay"></div>
   </div>
 
   <div class="immersive-content-wrapper">
-    <!-- Left Side: Editorial Typography -->
+    <!-- Left Side: Broadcast Editorial Typography -->
     <aside class="editorial-titles" role="presentation" aria-hidden="true">
-      <div class="brand-huge">
-        <span class="eyebrow">MyCareer NBA 2K</span>
-        <br>
-        Eleve a <span class="highlight">franquia</span>.<br>Eternize o <span class="highlight">legado</span>.
+      <div class="brand-badge">
+        <i class="fas fa-basketball-ball"></i>
+        <span>MyCareer NBA 2K • Franchise OS</span>
+      </div>
+
+      <h1 class="brand-huge">
+        Eleve a <span class="highlight">franquia</span>.<br>
+        Eternize o <span class="highlight">legado</span>.
+      </h1>
+
+      <p class="brand-lead">
+        Controle dinastias, escale quintetos na quadra tática, acompanhe o Hall da Fama e registre todas as finais do seu save.
+      </p>
+
+      <div class="brand-pillars">
+        <div class="pillar-chip">
+          <i class="fas fa-trophy"></i>
+          <span>História & Troféus</span>
+        </div>
+        <div class="pillar-chip">
+          <i class="fas fa-chess-board"></i>
+          <span>Quadra Tática + 6º Homem</span>
+        </div>
+        <div class="pillar-chip">
+          <i class="fas fa-robot"></i>
+          <span>Crônicas Gemini IA</span>
+        </div>
       </div>
     </aside>
 
-    <!-- Right Side: Premium Glassmorphic Form -->
+    <!-- Right Side: Layered Auth Card -->
     <main class="login-form-area">
-      <div class="login-card glassmorphic">
+      <div class="login-card">
 
         <!-- Logo / Brand (Mobile only) -->
-        <div class="login-logo-mobile">
-          <div class="login-logo-icon" aria-hidden="true">🏀</div>
+        <div class="login-logo-mobile" aria-hidden="true">
+          <div class="login-logo-icon">
+            <i class="fas fa-basketball-ball"></i>
+          </div>
+          <span class="mobile-brand-kicker">MyCareer NBA 2K</span>
         </div>
 
         <header class="form-header">
-          <h2>{{ isLoginMode ? 'Bem-vindo de volta' : 'Criar Conta' }}</h2>
+          <span class="form-eyebrow">{{ isLoginMode ? 'Acesso ao Centro de Comando' : 'Registro de Treinador / GM' }}</span>
+          <h2>{{ isLoginMode ? 'Bem-vindo de volta' : 'Criar Nova Conta' }}</h2>
           <p class="login-subtitle">
-            {{ isLoginMode ? 'Acesse o seu tracker de liga' : 'Junte-se ao simulador premium' }}
+            {{ isLoginMode ? 'Entre para gerenciar suas ligas e franquias.' : 'Configure seu perfil para iniciar ou participar de ligas.' }}
           </p>
         </header>
 
@@ -35,16 +62,16 @@
 
           <!-- Nickname (apenas no cadastro) -->
           <div class="form-group" *ngIf="!isLoginMode">
-            <label for="nickname">Nickname</label>
+            <label for="nickname">Nickname de GM / Treinador</label>
             <div class="input-wrapper">
-              <span class="input-icon">👤</span>
+              <i class="fas fa-user input-icon" aria-hidden="true"></i>
               <input
                 id="nickname"
                 type="text"
                 name="nickname"
                 [(ngModel)]="nickname"
                 placeholder="Como quer ser chamado?"
-                class="input-glassmorphic"
+                class="input-v3"
                 autocomplete="username"
               >
             </div>
@@ -54,7 +81,7 @@
           <div class="form-group">
             <label for="email">E-mail</label>
             <div class="input-wrapper">
-              <span class="input-icon">✉️</span>
+              <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
               <input
                 id="email"
                 type="email"
@@ -62,7 +89,7 @@
                 [(ngModel)]="email"
                 required
                 placeholder="seu@email.com"
-                class="input-glassmorphic"
+                class="input-v3"
                 autocomplete="email"
               >
             </div>
@@ -72,7 +99,7 @@
           <div class="form-group">
             <label for="password">Senha</label>
             <div class="input-wrapper">
-              <span class="input-icon">🔒</span>
+              <i class="fas fa-lock input-icon" aria-hidden="true"></i>
               <input
                 id="password"
                 type="password"
@@ -80,7 +107,7 @@
                 [(ngModel)]="password"
                 required
                 placeholder="Mínimo de 6 caracteres"
-                class="input-glassmorphic"
+                class="input-v3"
                 autocomplete="current-password"
               >
             </div>
@@ -90,14 +117,14 @@
           <div class="form-group" *ngIf="!isLoginMode">
             <label for="confirmPassword">Confirmar Senha</label>
             <div class="input-wrapper">
-              <span class="input-icon">🔑</span>
+              <i class="fas fa-key input-icon" aria-hidden="true"></i>
               <input
                 id="confirmPassword"
                 type="password"
                 name="confirmPassword"
                 [(ngModel)]="confirmPassword"
                 placeholder="Digite a senha novamente"
-                class="input-glassmorphic"
+                class="input-v3"
                 autocomplete="new-password"
               >
             </div>
@@ -110,7 +137,8 @@
             role="alert"
             aria-live="assertive"
           >
-            {{ errorMessage }}
+            <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+            <span>{{ errorMessage }}</span>
           </div>
 
           <!-- Botão de submit -->
@@ -120,25 +148,23 @@
             [disabled]="isLoading"
             [attr.aria-busy]="isLoading"
           >
-            <span class="btn-text">{{ isLoading ? 'Carregando...' : (isLoginMode ? 'Entrar na Liga' : 'Criar Conta') }}</span>
-            <span class="btn-glow"></span>
+            <i class="fas" [ngClass]="isLoading ? 'fa-circle-notch fa-spin' : (isLoginMode ? 'fa-sign-in-alt' : 'fa-user-plus')" aria-hidden="true"></i>
+            <span class="btn-text">{{ isLoading ? 'Autenticando...' : (isLoginMode ? 'Entrar na Liga' : 'Criar Conta') }}</span>
           </button>
 
         </form>
 
         <!-- Toggle login / cadastro -->
         <p class="toggle-text">
-          {{ isLoginMode ? 'Ainda não tem conta?' : 'Já tem uma conta?' }}
-          <a
+          {{ isLoginMode ? 'Ainda não tem conta?' : 'Já possui uma conta?' }}
+          <button
+            type="button"
             (click)="toggleMode()"
-            class="text-gold"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="toggleMode()"
+            class="btn-link-gold"
             [attr.aria-label]="isLoginMode ? 'Ir para cadastro' : 'Ir para login'"
           >
-            {{ isLoginMode ? 'Cadastre-se aqui' : 'Faça login' }}
-          </a>
+            {{ isLoginMode ? 'Cadastre-se aqui' : 'Fazer login' }}
+          </button>
         </p>
 
       </div>

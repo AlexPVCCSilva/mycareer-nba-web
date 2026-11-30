@@ -379,6 +379,42 @@ export class SupabaseService {
     return data[0] as ICampanhaFranquia;
   }
 
+  async deletarTemporadaGeral(id: string): Promise<void> {
+    const { error } = await this.supabase
+      .from('historia_geral')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+  }
+
+  async deletarCampanhaFranquia(id: string): Promise<void> {
+    const { error } = await this.supabase
+      .from('campanhas_franquias')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+  }
+
+  async removerOuDeletarLiga(ligaId: string, userId: string, adminId?: string): Promise<'deletada' | 'saiu'> {
+    if (!adminId || adminId === userId) {
+      const { error } = await this.supabase
+        .from('ligas')
+        .delete()
+        .eq('id', ligaId)
+        .eq('admin_id', userId);
+      if (error) throw error;
+      return 'deletada';
+    } else {
+      const { error } = await this.supabase
+        .from('membros_liga')
+        .delete()
+        .eq('liga_id', ligaId)
+        .eq('user_id', userId);
+      if (error) throw error;
+      return 'saiu';
+    }
+  }
+
   async getFotosJogadoresCustomPorLiga(ligaId: string): Promise<IJogadorFotoCustom[]> {
     try {
       const { data, error } = await this.supabase

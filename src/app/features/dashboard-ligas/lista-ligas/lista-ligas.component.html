@@ -1,179 +1,272 @@
-<div class="luxury-dashboard-container">
-  
+<div class="lobby-v3-shell">
+
   <!-- ── Top Navigation ──────────────────────────────────────────── -->
-  <header class="luxury-nav">
+  <header class="lobby-topbar">
     <div class="nav-brand">
-      <span class="eyebrow">NBA 2K SIMULATOR</span>
-      <h1>MyCareer</h1>
+      <span class="brand-icon" aria-hidden="true">
+        <i class="fas fa-basketball-ball"></i>
+      </span>
+      <div>
+        <span class="eyebrow">NBA 2K Franchise OS</span>
+        <h1>MyCareer Tracker</h1>
+      </div>
     </div>
+
     <div class="nav-user">
       <div class="user-profile">
-        <span class="avatar">👤</span>
-        <span class="nickname">{{ nickname }}</span>
+        <span class="avatar" aria-hidden="true">
+          <i class="fas fa-user-tie"></i>
+        </span>
+        <div class="user-meta">
+          <span class="role-label">General Manager</span>
+          <span class="nickname">{{ nickname }}</span>
+        </div>
       </div>
-      <button class="btn-logout-minimal" (click)="sair()" aria-label="Sair">Sair</button>
+
+      <button type="button" class="btn-logout-v3" (click)="sair()" aria-label="Encerrar sessão">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        <span>Sair</span>
+      </button>
     </div>
   </header>
 
-  <main class="editorial-main">
-    
-    <!-- Editorial Header (Title + Actions) -->
-    <section class="editorial-header">
+  <main class="lobby-main">
+
+    <!-- Hero Header (Title + Actions) -->
+    <section class="lobby-hero">
       <div class="title-area">
-        <h2 class="editorial-title">Seus <em>Legados</em></h2>
-        <p class="editorial-subtitle">Selecione uma era e continue a construir a sua história nas quadras.</p>
+        <span class="hero-kicker">Central de Saves & Eras</span>
+        <h2 class="hero-title">Seus <span>Legados</span></h2>
+        <p class="hero-subtitle">Selecione uma liga para abrir o Centro de Comando ou inicie uma nova era histórica da NBA.</p>
       </div>
+
       <div class="action-area">
-        <button class="btn-editorial-primary" (click)="abrirModal()">
-          <span class="icon">➕</span> Nova Jornada
+        <button type="button" class="btn-v3-secondary" (click)="abrirModalEntrar()">
+          <i class="fas fa-key" aria-hidden="true"></i>
+          <span>Usar Código</span>
         </button>
-        <button class="btn-editorial-secondary" (click)="abrirModalEntrar()">
-          <span class="icon">🔑</span> Usar Código
+        <button type="button" class="btn-v3-primary" (click)="abrirModal()">
+          <i class="fas fa-plus" aria-hidden="true"></i>
+          <span>Nova Jornada</span>
         </button>
       </div>
     </section>
 
-    <!-- Magazine Cover Grid -->
+    <!-- League Cards Grid -->
     <ng-container *ngIf="!carregando && ligas.length > 0">
-      <div class="magazine-grid" role="list">
+      <div class="leagues-grid" role="list">
         <article
-          class="magazine-cover"
+          class="league-card"
           role="listitem"
-          *ngFor="let liga of ligas"
+          *ngFor="let liga of ligas; trackBy: trackByLigaId"
           (click)="acessarLiga(liga.id)"
           (keydown.enter)="acessarLiga(liga.id)"
           tabindex="0"
           [attr.data-era]="liga.era_2k"
           [attr.aria-label]="'Acessar liga ' + liga.nome"
         >
-          <div class="cover-image-wrapper">
-            <div class="cover-image"></div>
-            <div class="cover-overlay"></div>
-            
-            <div class="cover-content">
-              <span class="era-tag">{{ liga.era_2k }}</span>
+          <div class="cover-image" aria-hidden="true"></div>
+          <div class="cover-overlay" aria-hidden="true"></div>
+
+          <div class="card-inner">
+            <!-- Top Badges + Delete/Leave -->
+            <div class="card-top-row">
+              <div class="card-badges">
+                <span class="era-tag">
+                  <i class="fas fa-history" aria-hidden="true"></i>
+                  {{ liga.era_2k }}
+                </span>
+                <span class="owner-tag" *ngIf="liga.admin_id && liga.admin_id !== userId">
+                  Convidado
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="btn-card-delete"
+                [disabled]="removendoLigaId === liga.id"
+                [title]="(!liga.admin_id || liga.admin_id === userId) ? 'Excluir liga' : 'Sair da liga'"
+                [attr.aria-label]="(!liga.admin_id || liga.admin_id === userId) ? 'Excluir liga ' + liga.nome : 'Sair da liga ' + liga.nome"
+                (click)="removerLiga(liga, $event)"
+              >
+                <i class="fas" [ngClass]="(!liga.admin_id || liga.admin_id === userId) ? 'fa-trash' : 'fa-door-open'" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Main Title & Metadata -->
+            <div class="card-bottom-stack">
               <h3 class="liga-title">{{ liga.nome }}</h3>
-              
+
               <div class="liga-meta">
                 <div class="meta-item">
-                  <span class="label">Início</span>
+                  <span class="label">Temporada Inicial</span>
                   <span class="value">{{ liga.ano_inicio }}</span>
                 </div>
-                <div class="meta-item">
-                  <span class="label">Código</span>
-                  <span class="value highlight">{{ liga.codigo_convite }}</span>
+
+                <div class="meta-item is-right" *ngIf="liga.codigo_convite">
+                  <span class="label">Convite (1-Click)</span>
+                  <button
+                    type="button"
+                    class="btn-copy-code"
+                    [class.is-copied]="codigoCopiadoId === liga.id"
+                    [title]="'Copiar código ' + liga.codigo_convite"
+                    (click)="copiarCodigoConvite(liga, $event)"
+                  >
+                    <span>{{ codigoCopiadoId === liga.id ? 'Copiado!' : liga.codigo_convite }}</span>
+                    <i class="fas" [ngClass]="codigoCopiadoId === liga.id ? 'fa-check' : 'fa-copy'" aria-hidden="true"></i>
+                  </button>
                 </div>
               </div>
-            </div>
-            
-            <!-- Hover Action -->
-            <div class="cover-action">
-              <span>Continuar Save &rarr;</span>
+
+              <div class="card-cta-bar">
+                <span>Abrir Centro de Comando</span>
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </div>
             </div>
           </div>
         </article>
       </div>
     </ng-container>
 
-    <!-- Empty State -->
+    <!-- Loading & Empty State -->
     <ng-container *ngIf="carregando || ligas.length === 0">
-      <div class="editorial-empty-state" role="status" aria-live="polite">
-        <div class="empty-icon">{{ carregando ? '⌛' : '🏀' }}</div>
-        <h3>{{ carregando ? 'Sincronizando arquivos...' : 'A quadra está vazia.' }}</h3>
-        <p>{{ carregando ? 'Conectando aos servidores da 2K Sports.' : 'Toda lenda começa do zero. Inicie sua primeira liga agora.' }}</p>
-        <button *ngIf="!carregando" class="btn-editorial-primary mt-4" (click)="abrirModal()">
-          Criar Nova Liga
-        </button>
+      <div class="lobby-empty-state" role="status" aria-live="polite">
+        <div class="empty-icon-ring" aria-hidden="true">
+          <i class="fas" [ngClass]="carregando ? 'fa-circle-notch fa-spin' : 'fa-basketball-ball'"></i>
+        </div>
+        <h3>{{ carregando ? 'Sincronizando seus saves...' : 'Nenhuma liga registrada ainda' }}</h3>
+        <p>{{ carregando ? 'Carregando histórico e franquias vinculadas à sua conta.' : 'Inicie uma nova era da NBA ou entre em uma liga compartilhada usando um código de convite.' }}</p>
+        <div class="empty-actions" *ngIf="!carregando">
+          <button type="button" class="btn-v3-secondary" (click)="abrirModalEntrar()">
+            <i class="fas fa-key" aria-hidden="true"></i> Usar Código
+          </button>
+          <button type="button" class="btn-v3-primary" (click)="abrirModal()">
+            <i class="fas fa-plus" aria-hidden="true"></i> Criar Primeira Liga
+          </button>
+        </div>
       </div>
     </ng-container>
   </main>
 
-  <!-- ── Modal: Criar Nova Liga ────────────────────────────── -->
+  <!-- ── Modal: Criar Nova Liga ──────────────────────────────────── -->
   <div
-    class="editorial-modal-overlay"
+    class="lobby-modal-overlay"
     *ngIf="mostrarModalCriar"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-criar-titulo"
     (click.self)="fecharModal()"
   >
-    <div class="editorial-modal">
-      <div class="modal-header">
-        <h2 id="modal-criar-titulo">Novo Legado</h2>
-        <button class="btn-close" (click)="fecharModal()" aria-label="Fechar modal">&times;</button>
-      </div>
+    <div class="lobby-dialog">
+      <header class="dialog-header">
+        <div class="dialog-brand">
+          <span class="dialog-badge"><i class="fas fa-trophy" aria-hidden="true"></i></span>
+          <div>
+            <span class="dialog-eyebrow">Configuração de Save</span>
+            <h2 id="modal-criar-titulo">Iniciar Novo Legado</h2>
+          </div>
+        </div>
+        <button type="button" class="btn-dialog-close" (click)="fecharModal()" aria-label="Fechar modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </header>
 
-      <div class="modal-body">
-        <div class="form-group-premium">
-          <label for="liga-nome">Nome do Save</label>
-          <input id="liga-nome" type="text" [(ngModel)]="novaLiga.nome" placeholder="Ex: A Grande Rivalidade" autocomplete="off" class="input-editorial">
+      <div class="dialog-body">
+        <div class="field-v3">
+          <label for="liga-nome">Nome do Save *</label>
+          <input id="liga-nome" type="text" [(ngModel)]="novaLiga.nome" placeholder="Ex: Dinastia Lakers 2026" autocomplete="off">
         </div>
 
-        <div class="form-group-premium">
-          <label for="liga-era">Era do NBA 2K</label>
-          <select id="liga-era" [ngModel]="novaLiga.era" (ngModelChange)="onEraChange($event)" class="input-editorial">
-            <option value="" disabled selected>Selecione a Era</option>
-            <option value="Magic vs Bird">Era Magic vs. Bird</option>
-            <option value="Jordan">Era Jordan</option>
-            <option value="Kobe">Era Kobe</option>
-            <option value="LeBron">Era LeBron</option>
-            <option value="Curry">Era Curry</option>
-            <option value="Modern">Era Moderna</option>
+        <div class="field-v3">
+          <label for="liga-era">Era do NBA 2K *</label>
+          <select id="liga-era" [ngModel]="novaLiga.era" (ngModelChange)="onEraChange($event)">
+            <option value="" disabled>Selecione a Era Inicial</option>
+            <option value="Magic vs Bird">Era Magic vs. Bird (1983-84)</option>
+            <option value="Jordan">Era Jordan (1991-92)</option>
+            <option value="Kobe">Era Kobe (2002-03)</option>
+            <option value="LeBron">Era LeBron (2010-11)</option>
+            <option value="Curry">Era Curry (2016-17)</option>
+            <option value="Modern">Era Moderna (Atual)</option>
           </select>
         </div>
 
-        <div class="form-group-premium">
-          <label for="liga-ano">Ano de Início</label>
-          <input id="liga-ano" type="text" [(ngModel)]="novaLiga.ano" placeholder="Ex: 1983-84" autocomplete="off" class="input-editorial">
-        </div>
-
-        <div class="modal-actions">
-          <button class="btn-editorial-secondary" (click)="fecharModal()" [disabled]="salvandoLiga">Cancelar</button>
-          <button class="btn-editorial-primary" (click)="criarNovaLiga()" [disabled]="salvandoLiga">
-            {{ salvandoLiga ? 'A criar...' : 'Iniciar Jornada' }}
-          </button>
+        <div class="field-v3">
+          <label for="liga-ano">Temporada de Início *</label>
+          <input id="liga-ano" type="text" [(ngModel)]="novaLiga.ano" placeholder="Ex: 2025-26" autocomplete="off">
         </div>
       </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn-v3-ghost" (click)="fecharModal()" [disabled]="salvandoLiga">Cancelar</button>
+        <button type="button" class="btn-v3-primary" (click)="criarNovaLiga()" [disabled]="salvandoLiga">
+          <i class="fas" [ngClass]="salvandoLiga ? 'fa-circle-notch fa-spin' : 'fa-check'" aria-hidden="true"></i>
+          <span>{{ salvandoLiga ? 'Criando...' : 'Iniciar Jornada' }}</span>
+        </button>
+      </footer>
     </div>
   </div>
 
-  <!-- ── Modal: Entrar na Liga ─────────────────────────────── -->
+  <!-- ── Modal: Entrar na Liga ───────────────────────────────────── -->
   <div
-    class="editorial-modal-overlay"
+    class="lobby-modal-overlay"
     *ngIf="mostrarModalEntrar"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-entrar-titulo"
     (click.self)="fecharModalEntrar()"
   >
-    <div class="editorial-modal">
-      <div class="modal-header">
-        <h2 id="modal-entrar-titulo">Acessar Save</h2>
-        <button class="btn-close" (click)="fecharModalEntrar()" aria-label="Fechar modal">&times;</button>
-      </div>
+    <div class="lobby-dialog">
+      <header class="dialog-header">
+        <div class="dialog-brand">
+          <span class="dialog-badge is-blue"><i class="fas fa-key" aria-hidden="true"></i></span>
+          <div>
+            <span class="dialog-eyebrow">Save Compartilhado</span>
+            <h2 id="modal-entrar-titulo">Entrar com Código</h2>
+          </div>
+        </div>
+        <button type="button" class="btn-dialog-close" (click)="fecharModalEntrar()" aria-label="Fechar modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </header>
 
-      <div class="modal-body">
-        <p class="modal-desc">Insira o código secreto fornecido pelo comissário da liga.</p>
+      <div class="dialog-body">
+        <p class="dialog-desc">Insira o código de convite fornecido pelo administrador da liga.</p>
 
-        <div class="form-group-premium">
-          <label for="codigo-convite">Código de Convite</label>
+        <div class="field-v3">
+          <label for="codigo-convite">Código de Convite *</label>
           <input
             id="codigo-convite"
             type="text"
             [(ngModel)]="codigoConvite"
             placeholder="LIGA-XXXXXX"
             autocomplete="off"
-            class="input-editorial text-uppercase code-input"
+            class="code-input"
           >
         </div>
-
-        <div class="modal-actions">
-          <button class="btn-editorial-secondary" (click)="fecharModalEntrar()" [disabled]="entrandoLiga">Cancelar</button>
-          <button class="btn-editorial-primary" (click)="entrarLiga()" [disabled]="entrandoLiga">
-            {{ entrandoLiga ? 'A verificar...' : 'Acessar Save' }}
-          </button>
-        </div>
       </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn-v3-ghost" (click)="fecharModalEntrar()" [disabled]="entrandoLiga">Cancelar</button>
+        <button type="button" class="btn-v3-primary" (click)="entrarLiga()" [disabled]="entrandoLiga">
+          <i class="fas" [ngClass]="entrandoLiga ? 'fa-circle-notch fa-spin' : 'fa-sign-in-alt'" aria-hidden="true"></i>
+          <span>{{ entrandoLiga ? 'Verificando...' : 'Acessar Save' }}</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ── Toast Viewport ──────────────────────────────────────────── -->
+  <div class="lobby-toast-viewport" aria-live="polite" aria-atomic="true">
+    <div class="lobby-toast" *ngFor="let t of toasts" [ngClass]="'is-' + t.tipo" role="status">
+      <i class="fas" [ngClass]="{
+        'fa-check-circle': t.tipo === 'sucesso',
+        'fa-exclamation-circle': t.tipo === 'erro',
+        'fa-info-circle': t.tipo === 'info'
+      }" aria-hidden="true"></i>
+      <span>{{ t.mensagem }}</span>
+      <button type="button" (click)="fecharToast(t.id)" aria-label="Fechar notificação">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 
