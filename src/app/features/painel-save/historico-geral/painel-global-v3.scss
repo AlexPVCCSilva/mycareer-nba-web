@@ -552,8 +552,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 240%;
-      height: 240%;
+      width: 260%;
+      aspect-ratio: 1 / 1;
       z-index: 0;
       background: conic-gradient(
         from 0deg,
@@ -573,7 +573,8 @@
       border-radius: 10px;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 22%, rgba(var(--champ-rgb, 234, 179, 8), 0.34) 0%, var(--frq-card-elevated) 72%);
+        radial-gradient(circle at 50% 22%, rgba(var(--champ-rgb, 234, 179, 8), 0.34) 0%, transparent 72%),
+        var(--frq-card-elevated);
       pointer-events: none;
     }
 
