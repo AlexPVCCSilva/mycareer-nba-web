@@ -553,6 +553,30 @@ salvandoEdicaoFranquia = false;
     }
   }
 
+  onFinalistaChange(lado: 'oeste' | 'leste', novoValor: string, estavaCoroado: boolean) {
+    if (lado === 'oeste') {
+      this.novaTemporada.campeao_oeste = novoValor;
+    } else {
+      this.novaTemporada.campeao_leste = novoValor;
+    }
+
+    if (estavaCoroado) {
+      this.novaTemporada.campeao_nba = novoValor || '';
+    } else {
+      this.inferirCampeaoPeloPlacar();
+    }
+  }
+
+  private inferirCampeaoPeloPlacar() {
+    const sO = this.scoreOeste;
+    const sL = this.scoreLeste;
+    if (sO === 4 && (sL === null || sL < 4) && this.novaTemporada.campeao_oeste) {
+      this.novaTemporada.campeao_nba = this.novaTemporada.campeao_oeste;
+    } else if (sL === 4 && (sO === null || sO < 4) && this.novaTemporada.campeao_leste) {
+      this.novaTemporada.campeao_nba = this.novaTemporada.campeao_leste;
+    }
+  }
+
   get scoreOeste(): number | null {
     if (!this.novaTemporada.resultado_finais) return null;
     const parts = this.novaTemporada.resultado_finais.split('-');
@@ -564,6 +588,7 @@ salvandoEdicaoFranquia = false;
     const s2 = this.scoreLeste !== null ? this.scoreLeste : '';
     const s1 = val !== null ? val : '';
     this.novaTemporada.resultado_finais = (s1 === '' && s2 === '') ? '' : `${s1}-${s2}`;
+    this.inferirCampeaoPeloPlacar();
   }
 
   get scoreLeste(): number | null {
@@ -577,6 +602,7 @@ salvandoEdicaoFranquia = false;
     const s1 = this.scoreOeste !== null ? this.scoreOeste : '';
     const s2 = val !== null ? val : '';
     this.novaTemporada.resultado_finais = (s1 === '' && s2 === '') ? '' : `${s1}-${s2}`;
+    this.inferirCampeaoPeloPlacar();
   }
   // ------------------------------------
 
@@ -833,6 +859,7 @@ salvandoEdicaoFranquia = false;
   async adicionarTemporada() {
     if (!this.novaTemporada.temporada) return alert('O ano da temporada é obrigatório!');
     if (!this.ligaId) return alert('Liga inválida para salvar a temporada.');
+    this.inferirCampeaoPeloPlacar();
     this.salvando = true;
     try {
       const dadosParaSalvar: ITemporadaGeral = {
@@ -922,6 +949,9 @@ salvandoEdicaoFranquia = false;
     this.atualizarIndicador();
     if (abaId === 'lembrancas') {
       await this.carregarLembrancas();
+    } else if (abaId === 'rankings') {
+      this.calcularTop3();
+      this.cdr.detectChanges();
     } else if (abaId !== 'geral') {
       this.carregandoTime = true;
       const timeAtivo = this.franquias.find(f => f.id === abaId);
@@ -1220,6 +1250,12 @@ salvandoEdicaoFranquia = false;
       } else {
         await this.supabaseService.salvarCampanhaFranquia(dadosParaSalvar);
       }
+
+      // Se a franquia foi campeã da NBA nesta temporada, sincroniza automaticamente com História Geral e Rankings
+      if (this.isCampanhaCampeao(dadosParaSalvar.resultado_playoffs)) {
+        await this.sincronizarCampeaoComHistoriaGeral(dadosParaSalvar.temporada, timeAtivo.nome);
+      }
+
       this.cancelarEdicaoTime();
       const campanhasBrutas = await this.supabaseService.getCampanhasDaFranquia(this.ligaId, timeAtivo.nome);
       this.campanhasTime = campanhasBrutas.map(camp => this.normalizarCampanhaCarregada(camp));
@@ -1228,12 +1264,56 @@ salvandoEdicaoFranquia = false;
       await this.sincronizarEAtualizarIdolos(timeAtivo.nome);
       const lendasBrutas = await this.supabaseService.getHallDaFamaDaFranquia(this.ligaId, timeAtivo.nome);
       this.lendasTime = lendasBrutas.filter((l:any) => l.score !== -1000).map((l:any) => this.enriquecerLendaComEstatisticas(l)).sort((a, b) => (b.score || 0) - (a.score || 0));
+      await this.carregarTrindadeDaImersao(timeAtivo.nome);
     } catch (error) {
       console.error('Erro ao salvar elenco:', error);
       alert('Erro ao salvar no banco.');
     } finally {
       this.salvandoCampanha = false;
       this.cdr.detectChanges();
+    }
+  }
+
+  private async sincronizarCampeaoComHistoriaGeral(temporada: string, nomeFranquia: string): Promise<void> {
+    if (!this.ligaId || !temporada || !nomeFranquia) return;
+    try {
+      const anoLimpo = temporada.trim();
+      const existente = (this.temporadas || []).find(t => (t.temporada || '').trim() === anoLimpo);
+
+      if (existente && existente.id) {
+        const jaEhCampeao = (existente.campeao_nba || '').trim().toLowerCase() === nomeFranquia.trim().toLowerCase();
+        if (!jaEhCampeao) {
+          await this.supabaseService.atualizarTemporadaGeral(existente.id, { campeao_nba: nomeFranquia });
+          await this.carregarHistorico();
+        }
+      } else {
+        const novaTemp: ITemporadaGeral = {
+          liga_id: this.ligaId,
+          temporada: anoLimpo,
+          campeao_oeste: null,
+          campeao_leste: null,
+          campeao_nba: nomeFranquia,
+          resultado_finais: null,
+          mvp: null,
+          rookie_of_the_year: null,
+          sixth_man: null,
+          dpoy: null,
+          mip: null,
+          mvp_time: null,
+          rookie_of_the_year_time: null,
+          sixth_man_time: null,
+          dpoy_time: null,
+          mip_time: null,
+          executivo_do_ano: null,
+          executivo_do_ano_time: null,
+          finals_mvp: null,
+          finals_mvp_time: null
+        };
+        await this.supabaseService.salvarTemporadaGeral(novaTemp);
+        await this.carregarHistorico();
+      }
+    } catch (err) {
+      console.warn('Não foi possível sincronizar campeão com História Geral:', err);
     }
   }
 
@@ -2051,19 +2131,30 @@ salvandoEdicaoFranquia = false;
     const contagemMVP = { ...baseMVP };
     const contagemDPOY = { ...baseDPOY };
 
+    const normalizarChaveTexto = (texto: string) =>
+      texto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’'`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+
     const normalizarTime = (nome: string | null | undefined) => {
-      if (!nome || nome === '-') return null;
-      let nomeLimpo = nome.toLowerCase().trim();
+      if (!nome) return null;
+      const limpo = nome.trim();
+      if (!limpo || limpo === '-' || limpo === '—') return null;
+      const nomeLimpo = normalizarChaveTexto(limpo);
       const mapaTimes: { [key: string]: string } = {
         'lakers': 'Los Angeles Lakers', 'la lakers': 'Los Angeles Lakers', 'los angeles lakers': 'Los Angeles Lakers',
         'celtics': 'Boston Celtics', 'boston': 'Boston Celtics', 'boston celtics': 'Boston Celtics',
-        'sixers': 'Philadelphia 76ers', '76ers': 'Philadelphia 76ers', 'philly': 'Philadelphia 76ers', 'philadelphia 76ers': 'Philadelphia 76ers',
+        'sixers': 'Philadelphia 76ers', '76ers': 'Philadelphia 76ers', 'philly': 'Philadelphia 76ers', 'philadelphia': 'Philadelphia 76ers', 'philadelphia 76ers': 'Philadelphia 76ers',
         'warriors': 'Golden State Warriors', 'golden state': 'Golden State Warriors', 'golden state warriors': 'Golden State Warriors',
         'knicks': 'New York Knicks', 'ny knicks': 'New York Knicks', 'new york': 'New York Knicks', 'new york knicks': 'New York Knicks',
         'bucks': 'Milwaukee Bucks', 'milwaukee': 'Milwaukee Bucks', 'milwaukee bucks': 'Milwaukee Bucks',
-        'blazers': 'Portland Trail Blazers', 'portland': 'Portland Trail Blazers', 'portland trail blazers': 'Portland Trail Blazers',
-        'sonics': 'Seattle SuperSonics', 'seattle': 'Seattle SuperSonics', 'seattle supersonics': 'Seattle SuperSonics',
-        'bullets': 'Washington Bullets', 'washington': 'Washington Wizards', 'wizards': 'Washington Wizards', 'washington wizards': 'Washington Wizards',
+        'blazers': 'Portland Trail Blazers', 'trail blazers': 'Portland Trail Blazers', 'portland': 'Portland Trail Blazers', 'portland trail blazers': 'Portland Trail Blazers',
+        'sonics': 'Seattle SuperSonics', 'supersonics': 'Seattle SuperSonics', 'seattle': 'Seattle SuperSonics', 'seattle supersonics': 'Seattle SuperSonics',
+        'bullets': 'Washington Bullets', 'washington bullets': 'Washington Bullets', 'washington': 'Washington Wizards', 'wizards': 'Washington Wizards', 'washington wizards': 'Washington Wizards',
         'kings': 'Sacramento Kings', 'sacramento': 'Sacramento Kings', 'sacramento kings': 'Sacramento Kings',
         'hawks': 'Atlanta Hawks', 'atlanta': 'Atlanta Hawks', 'atlanta hawks': 'Atlanta Hawks',
         'bulls': 'Chicago Bulls', 'chicago': 'Chicago Bulls', 'chicago bulls': 'Chicago Bulls',
@@ -2071,28 +2162,34 @@ salvandoEdicaoFranquia = false;
         'pistons': 'Detroit Pistons', 'detroit': 'Detroit Pistons', 'detroit pistons': 'Detroit Pistons',
         'rockets': 'Houston Rockets', 'houston': 'Houston Rockets', 'houston rockets': 'Houston Rockets',
         'heat': 'Miami Heat', 'miami': 'Miami Heat', 'miami heat': 'Miami Heat',
-        'mavs': 'Dallas Mavericks', 'dallas': 'Dallas Mavericks', 'dallas mavericks': 'Dallas Mavericks',
+        'mavs': 'Dallas Mavericks', 'mavericks': 'Dallas Mavericks', 'dallas': 'Dallas Mavericks', 'dallas mavericks': 'Dallas Mavericks',
         'nuggets': 'Denver Nuggets', 'denver': 'Denver Nuggets', 'denver nuggets': 'Denver Nuggets',
         'suns': 'Phoenix Suns', 'phoenix': 'Phoenix Suns', 'phoenix suns': 'Phoenix Suns',
         'jazz': 'Utah Jazz', 'utah': 'Utah Jazz', 'utah jazz': 'Utah Jazz',
         'pacers': 'Indiana Pacers', 'indiana': 'Indiana Pacers', 'indiana pacers': 'Indiana Pacers',
         'magic': 'Orlando Magic', 'orlando': 'Orlando Magic', 'orlando magic': 'Orlando Magic',
-        'cavs': 'Cleveland Cavaliers', 'cleveland': 'Cleveland Cavaliers', 'cleveland cavaliers': 'Cleveland Cavaliers',
+        'cavs': 'Cleveland Cavaliers', 'cavaliers': 'Cleveland Cavaliers', 'cleveland': 'Cleveland Cavaliers', 'cleveland cavaliers': 'Cleveland Cavaliers',
         'raptors': 'Toronto Raptors', 'toronto': 'Toronto Raptors', 'toronto raptors': 'Toronto Raptors',
         'hornets': 'Charlotte Hornets', 'charlotte': 'Charlotte Hornets', 'charlotte hornets': 'Charlotte Hornets',
+        'bobcats': 'Charlotte Bobcats', 'charlotte bobcats': 'Charlotte Bobcats',
         'nets': 'Brooklyn Nets', 'brooklyn': 'Brooklyn Nets', 'new jersey nets': 'Brooklyn Nets', 'new jersey': 'Brooklyn Nets', 'brooklyn nets': 'Brooklyn Nets',
         'timberwolves': 'Minnesota Timberwolves', 'wolves': 'Minnesota Timberwolves', 'minnesota': 'Minnesota Timberwolves', 'minnesota timberwolves': 'Minnesota Timberwolves',
         'pelicans': 'New Orleans Pelicans', 'new orleans': 'New Orleans Pelicans', 'new orleans pelicans': 'New Orleans Pelicans',
         'grizzlies': 'Memphis Grizzlies', 'memphis': 'Memphis Grizzlies', 'vancouver grizzlies': 'Memphis Grizzlies', 'memphis grizzlies': 'Memphis Grizzlies',
-        'clippers': 'LA Clippers', 'la clippers': 'LA Clippers', 'los angeles clippers': 'LA Clippers', 'san diego clippers': 'LA Clippers'
+        'clippers': 'LA Clippers', 'la clippers': 'LA Clippers', 'los angeles clippers': 'LA Clippers', 'san diego clippers': 'LA Clippers',
+        'thunder': 'Oklahoma City Thunder', 'okc': 'Oklahoma City Thunder', 'okc thunder': 'Oklahoma City Thunder', 'oklahoma city': 'Oklahoma City Thunder', 'oklahoma city thunder': 'Oklahoma City Thunder'
       };
-      return mapaTimes[nomeLimpo] || nome.trim();
+      if (mapaTimes[nomeLimpo]) return mapaTimes[nomeLimpo];
+      const chaveExistente = Object.keys(contagemTimes).find(k => normalizarChaveTexto(k) === nomeLimpo);
+      return chaveExistente || limpo;
     };
 
     const normalizarJogador = (nome: string | null | undefined, base: { [key: string]: number }) => {
-      if (!nome || nome === '-') return null;
-      let nomeLimpo = this.limparNomeJogador(nome).trim();
-      const chaveExistente = Object.keys(base).find(k => k.toLowerCase() === nomeLimpo.toLowerCase());
+      if (!nome) return null;
+      const nomeLimpo = this.limparNomeJogador(nome).trim();
+      if (!nomeLimpo || nomeLimpo === '-' || nomeLimpo === '—') return null;
+      const chaveBusca = normalizarChaveTexto(nomeLimpo);
+      const chaveExistente = Object.keys(base).find(k => normalizarChaveTexto(k) === chaveBusca);
       return chaveExistente ? chaveExistente : nomeLimpo;
     };
 
@@ -3760,7 +3857,12 @@ Instruções Finais:
       if (!bruto || typeof bruto !== 'string') continue;
       const limpo = this.limparNomeJogador(bruto).trim();
       if (!limpo || limpo === '—' || limpo === '-') continue;
-      const chave = limpo.toLowerCase();
+      const chave = limpo
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’'`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
       if (!contagem[chave]) contagem[chave] = { nome: limpo, total: 0 };
       contagem[chave].total++;
     }

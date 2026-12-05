@@ -161,8 +161,9 @@
                       <i *ngIf="!getLogoTime(novaTemporada.campeao_oeste, novaTemporada.temporada)"
                         class="fas fa-shield-alt" aria-hidden="true"></i>
                     </div>
-                    <input type="text" [(ngModel)]="novaTemporada.campeao_oeste" placeholder="Campeão do Oeste"
-                      list="times-list" (click)="$event.stopPropagation()">
+                    <input type="text" [ngModel]="novaTemporada.campeao_oeste"
+                      (ngModelChange)="onFinalistaChange('oeste', $event, novaTemporada.campeao_nba === novaTemporada.campeao_oeste && !!novaTemporada.campeao_oeste)"
+                      placeholder="Campeão do Oeste" list="times-list" (click)="$event.stopPropagation()">
                     <span class="v3-crown-indicator">
                       <i class="fas fa-trophy" aria-hidden="true"></i>
                       {{ novaTemporada.campeao_nba === novaTemporada.campeao_oeste && novaTemporada.campeao_oeste ? 'CAMPEÃO DA NBA' : 'Clique p/ coroar' }}
@@ -199,8 +200,9 @@
                       <i *ngIf="!getLogoTime(novaTemporada.campeao_leste, novaTemporada.temporada)"
                         class="fas fa-shield-alt" aria-hidden="true"></i>
                     </div>
-                    <input type="text" [(ngModel)]="novaTemporada.campeao_leste" placeholder="Campeão do Leste"
-                      list="times-list" (click)="$event.stopPropagation()">
+                    <input type="text" [ngModel]="novaTemporada.campeao_leste"
+                      (ngModelChange)="onFinalistaChange('leste', $event, novaTemporada.campeao_nba === novaTemporada.campeao_leste && !!novaTemporada.campeao_leste)"
+                      placeholder="Campeão do Leste" list="times-list" (click)="$event.stopPropagation()">
                     <span class="v3-crown-indicator">
                       <i class="fas fa-trophy" aria-hidden="true"></i>
                       {{ novaTemporada.campeao_nba === novaTemporada.campeao_leste && novaTemporada.campeao_leste ? 'CAMPEÃO DA NBA' : 'Clique p/ coroar' }}
